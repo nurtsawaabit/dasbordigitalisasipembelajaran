@@ -3,19 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dasbor Analisis Digitalisasi Pembelajaran - Provinsi Banten</title>
-    
+    <title>Dasbor Bimtek dan Pendampingan Digitalisasi Pembelajaran</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    
     <!-- Google Fonts: Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    
     <!-- Chart.js untuk Visualisasi Data -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    
     <!-- Phosphor Icons untuk Ikon Modern -->
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
 
@@ -30,11 +26,11 @@
                         banten: {
                             50: '#eff6ff',
                             100: '#dbeafe',
-                            500: '#3b82f6',
-                            600: '#2563eb',
-                            700: '#1d4ed8',
-                            800: '#1e40af',
-                            900: '#1e3a8a',
+                            500: '#2563eb',
+                            600: '#1d4ed8',
+                            700: '#1e40af',
+                            800: '#1e3a8a',
+                            900: '#0f172a',
                         }
                     }
                 }
@@ -42,7 +38,7 @@
         }
     </script>
     <style>
-        /* Kustomisasi Scrollbar yang halus */
+        /* Kustomisasi scrollbar halus */
         ::-webkit-scrollbar {
             width: 8px;
             height: 8px;
@@ -57,39 +53,51 @@
         ::-webkit-scrollbar-thumb:hover {
             background: #94a3b8;
         }
-        .glass-card {
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
+        .chart-container {
+            position: relative;
+            width: 100%;
+            height: 290px;
+        }
+        .fade-in {
+            animation: fadeIn 0.25s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
         }
     </style>
 </head>
-<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-banten-600 selection:text-white">
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-banten-100 selection:text-banten-800 flex flex-col min-h-screen">
 
-    <!-- Navbar / Header Utama -->
-    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200 shadow-sm">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col sm:flex-row justify-between items-center py-4 gap-4">
+    <!-- Top Navigation / Header -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
                 <div class="flex items-center gap-3">
-                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-banten-700 to-indigo-600 flex items-center justify-center text-white shadow-md">
-                        <i class="ph-fill ph-chalkboard-teacher text-2xl"></i>
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-banten-600 to-indigo-700 flex items-center justify-center text-white shadow-md shrink-0">
+                        <i class="ph-bold ph-chalkboard-teacher text-xl"></i>
                     </div>
                     <div>
-                        <div class="flex items-center gap-2">
-                            <span class="px-2.5 py-0.5 text-xs font-semibold bg-banten-100 text-banten-800 rounded-full">Laporan</span>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wider bg-banten-50 text-banten-700 rounded-md border border-banten-200">
+                                Laporan
+                            </span>
                         </div>
-                        <h1 class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">Bimtek dan Pendampingan Digitalisasi Pembelajaran</h1>
+                        <h1 class="text-base sm:text-lg font-bold text-slate-900 leading-tight mt-0.5">
+                            Bimtek dan Pendampingan Digitalisasi Pembelajaran
+                        </h1>
                     </div>
                 </div>
 
-                <!-- Navigasi Cepat -->
-                <div class="flex items-center gap-2 sm:gap-3 w-full sm:w-auto justify-end">
-                    <nav class="hidden lg:flex items-center gap-1 bg-slate-100 p-1 rounded-xl">
-                        <a href="#ringkasan" class="px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-white hover:shadow-sm rounded-lg transition">Ringkasan</a>
-                        <a href="#penugasan" class="px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-white hover:shadow-sm rounded-lg transition">Penugasan</a>
-                        <a href="#prepost" class="px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-white hover:shadow-sm rounded-lg transition">Pre & Post Test</a>
-                        <a href="#visualisasi" class="px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-white hover:shadow-sm rounded-lg transition">Analitik</a>
-                        <a href="#sekolah" class="px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-white hover:shadow-sm rounded-lg transition">SWOT & RTL</a>
-                        <a href="#rekomendasi" class="px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-white hover:shadow-sm rounded-lg transition">Rekomendasi</a>
+                <!-- Navigasi Per Halaman & Tombol Cetak -->
+                <div class="flex flex-wrap items-center w-full lg:w-auto justify-between lg:justify-end gap-2">
+                    <nav id="mainNav" class="flex items-center gap-1 bg-slate-100 p-1 rounded-xl overflow-x-auto max-w-full whitespace-nowrap">
+                        <button onclick="switchPage('ringkasan')" data-page="ringkasan" class="nav-btn px-3 py-1.5 text-xs font-semibold bg-white text-banten-700 shadow-sm rounded-lg transition">Ringkasan</button>
+                        <button onclick="switchPage('penugasan')" data-page="penugasan" class="nav-btn px-3 py-1.5 text-xs font-medium text-slate-600 hover:bg-white/60 rounded-lg transition">Penugasan</button>
+                        <button onclick="switchPage('prepost')" data-page="prepost" class="nav-btn px-3 py-1.5 text-xs font-medium text-slate-600 hover:bg-white/60 rounded-lg transition">Pre & Post Test</button>
+                        <button onclick="switchPage('visualisasi')" data-page="visualisasi" class="nav-btn px-3 py-1.5 text-xs font-medium text-slate-600 hover:bg-white/60 rounded-lg transition">Analitik</button>
+                        <button onclick="switchPage('sekolah')" data-page="sekolah" class="nav-btn px-3 py-1.5 text-xs font-medium text-slate-600 hover:bg-white/60 rounded-lg transition">SWOT & RTL</button>
+                        <button onclick="switchPage('rekomendasi')" data-page="rekomendasi" class="nav-btn px-3 py-1.5 text-xs font-medium text-slate-600 hover:bg-white/60 rounded-lg transition">Rekomendasi</button>
                     </nav>
                 </div>
             </div>
@@ -97,630 +105,629 @@
     </header>
 
     <!-- Konten Utama -->
-    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+    <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 flex-grow">
 
-        <!-- Banner Privasi & Konteks -->
-        <div class="bg-gradient-to-r from-slate-900 via-banten-900 to-indigo-900 rounded-2xl p-6 text-white shadow-lg relative overflow-hidden">
-            <div class="absolute right-0 top-0 opacity-10 pointer-events-none">
-                <i class="ph-fill ph-chart-polar text-[180px] -mr-8 -mt-8"></i>
+        <!-- HALAMAN 1: RINGKASAN (BANNER + KPI + 5 KEGIATAN RTL) -->
+        <div id="page-ringkasan" class="page-section space-y-6 sm:space-y-8 fade-in">
+            <!-- Banner Konteks -->
+            <div class="bg-gradient-to-r from-slate-900 via-banten-900 to-indigo-900 rounded-2xl p-6 text-white shadow-lg relative overflow-hidden">
+                <div class="absolute right-0 top-0 opacity-10 pointer-events-none">
+                    <i class="ph-fill ph-chart-polar text-[180px] -mr-8 -mt-8"></i>
+                </div>
+                <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div class="space-y-1.5 max-w-3xl">
+                        <h2 class="text-xl sm:text-2xl font-bold">Sintesis Capaian Bimtek & Pendampingan Digitalisasi Pembelajaran</h2>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            Pemetaan penugasan pada <strong>6 sekolah sasaran Bimtek</strong> (SD, SMP, SMA) mencakup <strong>26 satuan pendidikan peserta</strong> serta evaluasi mendalam pasca-implementasi pada <strong>4 sekolah sasaran Pendampingan</strong>.
+                        </p>
+                    </div>
+                    <div class="flex flex-col sm:flex-row md:flex-col gap-2 shrink-0">
+                        <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-xl px-4 py-2 text-left">
+                            <p class="text-[10px] uppercase tracking-wider text-amber-200 font-semibold">Fasilitator Digitalisasi Pembelajaran</p>
+                            <p class="text-xs font-bold">R. Nur Tsawaabit F. Ys., S. Kom., M. TI</p>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-xl px-4 py-2 text-left">
+                            <p class="text-[10px] uppercase tracking-wider text-banten-200 font-semibold">Periode Evaluasi</p>
+                            <p class="text-xs font-bold">23 Agt – 26 Nov 2026</p>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-xl px-4 py-2 text-left">
+                            <p class="text-[10px] uppercase tracking-wider text-emerald-200 font-semibold">Cakupan Peserta</p>
+                            <p class="text-xs font-bold">26 Sekolah (6 Klaster Lokasi)</p>
+                        </div>
+                    </div>
+                </div>
             </div>
-            <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
-                <div class="space-y-1.5 max-w-3xl">
-                    <h2 class="text-xl sm:text-2xl font-bold">Sintesis Capaian Bimtek & Pendampingan Digitalisasi Pembelajaran</h2>
-                    <p class="text-sm text-slate-300 leading-relaxed">
-                        Pemetaan penugasan fasilitator pada <strong>6 sekolah sasaran Bimtek</strong> (SD, SMP, SMA) serta evaluasi mendalam pasca-implementasi pada <strong>4 sekolah sasaran Pendampingan</strong>.
+
+            <!-- KPI CARDS (RINGKASAN EKSEKUTIF) -->
+            <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+                <!-- KPI 1 -->
+                <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm hover:shadow-md transition">
+                    <div class="flex items-start justify-between">
+                        <div>
+                            <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Sasaran Bimtek</p>
+                            <h3 class="text-3xl font-extrabold text-slate-900 mt-1">6 <span class="text-sm font-medium text-slate-500">Sekolah</span></h3>
+                        </div>
+                        <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
+                            <i class="ph-fill ph-buildings text-xl"></i>
+                        </div>
+                    </div>
+                    <div class="mt-4 flex flex-wrap items-center gap-1.5 text-xs">
+                        <span class="px-2 py-0.5 rounded-md bg-blue-100 text-blue-700 font-semibold">3 SD (13 Sekolah)</span>
+                        <span class="px-2 py-0.5 rounded-md bg-teal-100 text-teal-700 font-semibold">2 SMP (9 Sekolah)</span>
+                        <span class="px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-700 font-semibold">1 SMA (4 Sekolah)</span>
+                    </div>
+                </div>
+
+                <!-- KPI 2 -->
+                <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm hover:shadow-md transition">
+                    <div class="flex items-start justify-between">
+                        <div>
+                            <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Sasaran Pendampingan</p>
+                            <h3 class="text-3xl font-extrabold text-emerald-600 mt-1">4 <span class="text-sm font-medium text-slate-500">Sekolah</span></h3>
+                        </div>
+                        <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+                            <i class="ph-fill ph-user-check text-xl"></i>
+                        </div>
+                    </div>
+                    <p class="mt-4 text-xs text-slate-600">
+                        SDIT Al Hujjaj, SDN Kragilan 1, SDN Sujung 2, & SMAS Katolik Mater Dei (66,7% dari peserta Bimtek).
                     </p>
                 </div>
-                <div class="flex flex-col sm:flex-row md:flex-col gap-2 shrink-0">
-                    <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-xl px-4 py-2.5 text-left">
-                        <p class="text-[11px] uppercase tracking-wider text-banten-200 font-semibold">Identitas Fasilitator</p>
-                        <p class="text-sm font-bold text-white">R. Nur Tsawaabit F. Ys., S. Kom., M. TI</p>
-                        <p class="text-[11px] text-emerald-300 font-medium">Fasilitator Digitalisasi Pembelajaran</p>
+
+                <!-- KPI 3 -->
+                <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm hover:shadow-md transition">
+                    <div class="flex items-start justify-between">
+                        <div>
+                            <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Adopsi Ruang Murid, Canva & PID</p>
+                            <h3 class="text-3xl font-extrabold text-banten-600 mt-1">100%</h3>
+                        </div>
+                        <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
+                            <i class="ph-fill ph-monitor-play text-xl"></i>
+                        </div>
                     </div>
-                    <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-xl px-4 py-2 text-left">
-                        <p class="text-[10px] uppercase tracking-wider text-banten-200 font-semibold">Periode Evaluasi</p>
-                        <p class="text-xs font-bold">23 Agt – 26 Nov 2026</p>
+                    <p class="mt-4 text-xs text-slate-600">
+                        Seluruh sekolah dampingan telah menerapkan <span class="font-semibold text-slate-800">Ruang Murid</span>, <span class="font-semibold text-slate-800">Canva/AI</span> & <span class="font-semibold text-slate-800">PID</span> di kelas.
+                    </p>
+                </div>
+
+                <!-- KPI 4 -->
+                <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm hover:shadow-md transition">
+                    <div class="flex items-start justify-between">
+                        <div>
+                            <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Rasio Perangkat PID</p>
+                            <h3 class="text-3xl font-extrabold text-rose-600 mt-1">1 Unit <span class="text-sm font-medium text-slate-500">/ Sekolah</span></h3>
+                        </div>
+                        <div class="w-10 h-10 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center">
+                            <i class="ph-fill ph-devices text-xl"></i>
+                        </div>
+                    </div>
+                    <p class="mt-4 text-xs text-slate-600">
+                        Keterbatasan unit PID & kestabilan internet menjadi prioritas utama RTL sekolah.
+                    </p>
+                </div>
+            </section>
+
+            <!-- RINGKASAN 5 KEGIATAN RTL PASCA-BIMTEK -->
+            <section class="space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">Tindak Lanjut Pasca-Bimtek</span>
+                        <h3 class="text-lg font-bold text-slate-900">5 Klaster Kegiatan RTL & Persentase Keterlaksanaan</h3>
+                    </div>
+                    <p class="text-xs text-slate-500">Sintesis & rasio ketercapaian dari 4 sekolah pendampingan (SDIT Al Hujjaj, SDN Kragilan 1, SDN Sujung 2, SMAS Katolik Mater Dei).</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
+                    <!-- RTL 1 -->
+                    <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-2.5">
+                                <span class="inline-block px-2.5 py-1 text-[11px] font-bold bg-blue-50 text-blue-700 rounded-lg">Kegiatan RTL #1</span>
+                                <span class="text-sm font-extrabold text-blue-700">100%</span>
+                            </div>
+                            <div class="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden mb-3">
+                                <div class="bg-blue-600 h-full rounded-full" style="width: 100%"></div>
+                            </div>
+                            <h4 class="font-bold text-slate-900 text-sm mb-1.5">Pengimbasan Rekan Sejawat</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                Diseminasi praktik baik pemanfaatan PID, Canva, dan Ruang Murid melalui Kombel/IHT internal sekolah.
+                            </p>
+                        </div>
+                        <div class="mt-3 pt-2.5 border-t border-slate-100 text-[11px] font-semibold text-banten-700">
+                            4 dari 4 Sekolah (100% Terlaksana)
+                        </div>
+                    </div>
+
+                    <!-- RTL 2 -->
+                    <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-2.5">
+                                <span class="inline-block px-2.5 py-1 text-[11px] font-bold bg-indigo-50 text-indigo-700 rounded-lg">Kegiatan RTL #2</span>
+                                <span class="text-sm font-extrabold text-indigo-700">75%</span>
+                            </div>
+                            <div class="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden mb-3">
+                                <div class="bg-indigo-600 h-full rounded-full" style="width: 75%"></div>
+                            </div>
+                            <h4 class="font-bold text-slate-900 text-sm mb-1.5">Tata Kelola & Jadwal PID</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                Penyusunan jadwal rotasi PID bersama Sarpras serta sistem kelompok kecil agar seluruh rombel terlayani merata.
+                            </p>
+                        </div>
+                        <div class="mt-3 pt-2.5 border-t border-slate-100 text-[11px] font-semibold text-indigo-700">
+                            3 dari 4 Sekolah (75% Terjadwal)
+                        </div>
+                    </div>
+
+                    <!-- RTL 3 -->
+                    <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-2.5">
+                                <span class="inline-block px-2.5 py-1 text-[11px] font-bold bg-emerald-50 text-emerald-700 rounded-lg">Kegiatan RTL #3</span>
+                                <span class="text-sm font-extrabold text-emerald-700">100%</span>
+                            </div>
+                            <div class="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden mb-3">
+                                <div class="bg-emerald-600 h-full rounded-full" style="width: 100%"></div>
+                            </div>
+                            <h4 class="font-bold text-slate-900 text-sm mb-1.5">Produksi Media & Bank Aset</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                Pelatihan pembuatan media interaktif Canva/AI, kurasi konten Ruang Murid, dan repositori materi digital bersama.
+                            </p>
+                        </div>
+                        <div class="mt-3 pt-2.5 border-t border-slate-100 text-[11px] font-semibold text-emerald-700">
+                            4 dari 4 Sekolah (100% Menghasilkan)
+                        </div>
+                    </div>
+
+                    <!-- RTL 4 -->
+                    <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-2.5">
+                                <span class="inline-block px-2.5 py-1 text-[11px] font-bold bg-amber-50 text-amber-700 rounded-lg">Kegiatan RTL #4</span>
+                                <span class="text-sm font-extrabold text-amber-700">100%</span>
+                            </div>
+                            <div class="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden mb-3">
+                                <div class="bg-amber-500 h-full rounded-full" style="width: 100%"></div>
+                            </div>
+                            <h4 class="font-bold text-slate-900 text-sm mb-1.5">Implementasi KBM & Mitigasi</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                Penerapan pembelajaran mendalam berbasis digital di kelas dilengkapi persiapan konten <em>offline</em> saat jaringan terkendala.
+                            </p>
+                        </div>
+                        <div class="mt-3 pt-2.5 border-t border-slate-100 text-[11px] font-semibold text-amber-700">
+                            4 dari 4 Sekolah (100% Terimplementasi)
+                        </div>
+                    </div>
+
+                    <!-- RTL 5 -->
+                    <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-2.5">
+                                <span class="inline-block px-2.5 py-1 text-[11px] font-bold bg-purple-50 text-purple-700 rounded-lg">Kegiatan RTL #5</span>
+                                <span class="text-sm font-extrabold text-purple-700">75%</span>
+                            </div>
+                            <div class="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden mb-3">
+                                <div class="bg-purple-600 h-full rounded-full" style="width: 75%"></div>
+                            </div>
+                            <h4 class="font-bold text-slate-900 text-sm mb-1.5">Evaluasi & Pelaporan RTL</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                Refleksi hasil belajar siswa, pendampingan lanjutan bagi guru yang kesulitan, dan dokumentasi portofolio praktik baik.
+                            </p>
+                        </div>
+                        <div class="mt-3 pt-2.5 border-t border-slate-100 text-[11px] font-semibold text-purple-700">
+                            3 dari 4 Sekolah (75% Terdokumentasi)
+                        </div>
                     </div>
                 </div>
-            </div>
+            </section>
         </div>
 
-        <!-- BAGIAN 1: KPI CARDS (RINGKASAN EKSEKUTIF) -->
-        <section id="ringkasan" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-            <!-- KPI 1 -->
-            <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm hover:shadow-md transition">
-                <div class="flex items-start justify-between">
+        <!-- HALAMAN 2: PETA PENUGASAN FASILITATOR (BIMTEK VS PENDAMPINGAN) -->
+        <div id="page-penugasan" class="page-section hidden fade-in">
+            <section class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
                     <div>
-                        <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Sasaran Bimtek</p>
-                        <h3 class="text-3xl font-extrabold text-slate-900 mt-1">6 <span class="text-sm font-medium text-slate-500">Sekolah</span></h3>
+                        <span class="text-xs font-bold uppercase tracking-wider text-banten-600">Rekapitulasi Tugas Fasilitator</span>
+                        <h3 class="text-lg font-bold text-slate-900">Peta Penugasan Bimtek (6 Sekolah) & Pendampingan (4 Sekolah)</h3>
                     </div>
-                    <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
-                        <i class="ph-fill ph-buildings text-xl"></i>
+                    <div class="flex items-center gap-3 text-xs">
+                        <span class="inline-flex items-center gap-1.5 text-slate-600 font-medium">
+                            <span class="w-2.5 h-2.5 rounded-full bg-banten-600"></span> Bimtek (6)
+                        </span>
+                        <span class="inline-flex items-center gap-1.5 text-emerald-700 font-semibold">
+                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> Pendampingan (4)
+                        </span>
                     </div>
                 </div>
-                <div class="mt-4 flex flex-wrap items-center gap-1.5 text-xs">
-                    <span class="px-2 py-0.5 rounded-md bg-blue-100 text-blue-700 font-semibold">3 SD</span>
-                    <span class="px-2 py-0.5 rounded-md bg-teal-100 text-teal-700 font-semibold">2 SMP</span>
-                    <span class="px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-700 font-semibold">1 SMA</span>
-                </div>
-            </div>
 
-            <!-- KPI 2 -->
-            <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm hover:shadow-md transition">
-                <div class="flex items-start justify-between">
-                    <div>
-                        <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Sasaran Pendampingan</p>
-                        <h3 class="text-3xl font-extrabold text-emerald-600 mt-1">4 <span class="text-sm font-medium text-slate-500">Sekolah</span></h3>
-                    </div>
-                    <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
-                        <i class="ph-fill ph-user-check text-xl"></i>
-                    </div>
-                </div>
-                <p class="mt-4 text-xs text-slate-600">
-                    SDIT Al Hujjaj, SDN Kragilan 1, SDN Sujung 2, & SMAS Mater Dei (66,7% dari peserta Bimtek).
-                </p>
-            </div>
-
-            <!-- KPI 3 -->
-            <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm hover:shadow-md transition">
-                <div class="flex items-start justify-between">
-                    <div>
-                        <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Adopsi Ruang Murid, Canva & PID</p>
-                        <h3 class="text-3xl font-extrabold text-banten-600 mt-1">100%</h3>
-                    </div>
-                    <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
-                        <i class="ph-fill ph-monitor-play text-xl"></i>
-                    </div>
-                </div>
-                <p class="mt-4 text-xs text-slate-600">
-                    Seluruh sekolah dampingan telah menerapkan <span class="font-semibold text-slate-800">Ruang Murid</span>, <span class="font-semibold text-slate-800">Canva/AI</span> & <span class="font-semibold text-slate-800">PID</span> di kelas.
-                </p>
-            </div>
-
-            <!-- KPI 4 -->
-            <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm hover:shadow-md transition">
-                <div class="flex items-start justify-between">
-                    <div>
-                        <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Rasio Perangkat PID</p>
-                        <h3 class="text-3xl font-extrabold text-rose-600 mt-1">1 Unit <span class="text-sm font-medium text-slate-500">/ Sekolah</span></h3>
-                    </div>
-                    <div class="w-10 h-10 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center">
-                        <i class="ph-fill ph-devices text-xl"></i>
-                    </div>
-                </div>
-                <p class="mt-4 text-xs text-slate-600">
-                    Keterbatasan unit PID & kestabilan internet menjadi prioritas utama RTL sekolah.
-                </p>
-            </div>
-        </section>
-
-        <!-- BAGIAN BARU: PETA PENUGASAN FASILITATOR (BIMTEK VS PENDAMPINGAN) -->
-        <section id="penugasan" class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm">
-            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-slate-100">
-                <div>
-                    <span class="text-xs font-bold uppercase tracking-wider text-banten-600">Rekapitulasi Wilayah Tugas</span>
-                    <h3 class="text-lg font-bold text-slate-900 mt-0.5">Daftar Penugasan Fasilitator: Bimtek (6 Sekolah) & Pendampingan (4 Sekolah)</h3>
-                </div>
-                <div class="flex items-center gap-3 text-xs">
-                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 font-semibold border border-emerald-200">
-                        <i class="ph-fill ph-check-circle"></i> Bimtek + Pendampingan (4)
-                    </span>
-                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 font-semibold border border-slate-200">
-                        <i class="ph-fill ph-clock"></i> Hanya Bimtek (2)
-                    </span>
-                </div>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-5">
-                <!-- Sekolah 1 -->
-                <div class="p-4 rounded-xl border border-emerald-200 bg-emerald-50/30 flex flex-col justify-between gap-3">
-                    <div class="flex items-start justify-between gap-2">
-                        <div>
-                            <div class="flex items-center gap-2">
-                                <span class="text-xs font-extrabold text-slate-400">#01</span>
-                                <span class="px-2 py-0.5 text-[10px] font-bold rounded bg-blue-100 text-blue-800">SD</span>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <!-- Sekolah 1 -->
+                    <div class="p-4 rounded-xl border border-emerald-200 bg-emerald-50/30 flex flex-col justify-between gap-3">
+                        <div class="flex items-start justify-between gap-2">
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-xs font-extrabold text-slate-400">#01</span>
+                                    <span class="px-2 py-0.5 text-[10px] font-bold rounded bg-blue-100 text-blue-800">SD</span>
+                                </div>
+                                <h4 class="font-bold text-slate-900 text-sm mt-1">SDIT Al Hujjaj</h4>
+                                <p class="text-[11px] text-slate-500 mt-0.5">Kota Cilegon</p>
                             </div>
-                            <h4 class="font-bold text-slate-900 text-sm mt-1">SDIT Al Hujjaj</h4>
-                            <p class="text-[11px] text-slate-500 mt-0.5">Kota Cilegon</p>
-                        </div>
-                        <div class="flex flex-col items-end gap-1 shrink-0 text-right">
-                            <span class="px-2 py-0.5 text-[10px] font-semibold bg-banten-100 text-banten-800 rounded-md">✓ Bimtek: Minggu, 23 Agt 2026</span>
-                            <span class="px-2 py-0.5 text-[10px] font-semibold bg-emerald-100 text-emerald-800 rounded-md">✓ Pendampingan: Jumat, 4 Sept 2026</span>
-                        </div>
-                    </div>
-                    <div class="pt-2.5 border-t border-emerald-200/60 text-[11px]">
-                        <span class="font-semibold text-slate-600 block mb-1">Sekolah Peserta Bimtek (3):</span>
-                        <div class="flex flex-wrap gap-1">
-                            <span class="px-1.5 py-0.5 bg-white border border-slate-200 rounded text-slate-700 font-medium">SDN Bendungan 1</span>
-                            <span class="px-1.5 py-0.5 bg-white border border-slate-200 rounded text-slate-700 font-medium">SDN Pabuaran</span>
-                            <span class="px-1.5 py-0.5 bg-white border border-slate-200 rounded text-slate-700 font-medium">SDIT Al-Hujjaj</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Sekolah 2 -->
-                <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/60 flex flex-col justify-between gap-3">
-                    <div class="flex items-start justify-between gap-2">
-                        <div>
-                            <div class="flex items-center gap-2">
-                                <span class="text-xs font-extrabold text-slate-400">#02</span>
-                                <span class="px-2 py-0.5 text-[10px] font-bold rounded bg-teal-100 text-teal-800">SMP</span>
+                            <div class="flex flex-col items-end gap-1 shrink-0 text-right">
+                                <span class="px-2 py-0.5 text-[10px] font-semibold bg-banten-100 text-banten-800 rounded-md">✓ Bimtek: Minggu, 23 Agt 2026</span>
+                                <span class="px-2 py-0.5 text-[10px] font-semibold bg-emerald-100 text-emerald-800 rounded-md">✓ Pendampingan: Jumat, 4 Sept 2026</span>
                             </div>
-                            <h4 class="font-bold text-slate-900 text-sm mt-1">SMPIT Insan Harapan</h4>
-                            <p class="text-[11px] text-slate-500 mt-0.5">Kota Tangerang Selatan</p>
                         </div>
-                        <div class="flex flex-col items-end gap-1 shrink-0 text-right">
-                            <span class="px-2 py-0.5 text-[10px] font-semibold bg-banten-100 text-banten-800 rounded-md">✓ Bimtek: Jumat, 28 Agt 2026</span>
-                            <span class="px-2 py-0.5 text-[10px] font-medium bg-slate-200 text-slate-600 rounded-md">— Non-Pendampingan</span>
-                        </div>
-                    </div>
-                    <div class="pt-2.5 border-t border-slate-200 text-[11px]">
-                        <span class="font-semibold text-slate-600 block mb-1">Sekolah Peserta Bimtek (3):</span>
-                        <div class="flex flex-wrap gap-1">
-                            <span class="px-1.5 py-0.5 bg-white border border-slate-200 rounded text-slate-700 font-medium">SMP IT Insan Harapan</span>
-                            <span class="px-1.5 py-0.5 bg-white border border-slate-200 rounded text-slate-700 font-medium">SMP Islam Al Khaeriyah</span>
-                            <span class="px-1.5 py-0.5 bg-white border border-slate-200 rounded text-slate-700 font-medium">SMP Muslim Asia Afrika</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Sekolah 3 -->
-                <div class="p-4 rounded-xl border border-emerald-200 bg-emerald-50/30 flex flex-col justify-between gap-3">
-                    <div class="flex items-start justify-between gap-2">
-                        <div>
-                            <div class="flex items-center gap-2">
-                                <span class="text-xs font-extrabold text-slate-400">#03</span>
-                                <span class="px-2 py-0.5 text-[10px] font-bold rounded bg-blue-100 text-blue-800">SD</span>
+                        <div class="pt-2.5 border-t border-emerald-200/60 text-[11px]">
+                            <span class="font-semibold text-slate-600 block mb-1">Sekolah Peserta Bimtek (3):</span>
+                            <div class="flex flex-wrap gap-1">
+                                <span class="px-1.5 py-0.5 bg-white border border-slate-200 rounded text-slate-700 font-medium">SDN Bendungan 1</span>
+                                <span class="px-1.5 py-0.5 bg-white border border-slate-200 rounded text-slate-700 font-medium">SDN Pabuaran</span>
+                                <span class="px-1.5 py-0.5 bg-white border border-slate-200 rounded text-slate-700 font-medium">SDIT Al-Hujjaj</span>
                             </div>
-                            <h4 class="font-bold text-slate-900 text-sm mt-1">SDN Kragilan 1</h4>
-                            <p class="text-[11px] text-slate-500 mt-0.5">Kab. Serang</p>
-                        </div>
-                        <div class="flex flex-col items-end gap-1 shrink-0 text-right">
-                            <span class="px-2 py-0.5 text-[10px] font-semibold bg-banten-100 text-banten-800 rounded-md">✓ Bimtek: Kamis, 3 Sept 2026</span>
-                            <span class="px-2 py-0.5 text-[10px] font-semibold bg-emerald-100 text-emerald-800 rounded-md">✓ Pendampingan: Jumat, 18 Sept 2026</span>
                         </div>
                     </div>
-                    <div class="pt-2.5 border-t border-emerald-200/60 text-[11px]">
-                        <span class="font-semibold text-slate-600 block mb-1">Sekolah Peserta Bimtek (5):</span>
-                        <div class="flex flex-wrap gap-1">
-                            <span class="px-1.5 py-0.5 bg-white border border-slate-200 rounded text-slate-700 font-medium">SDN Kragilan 1</span>
-                            <span class="px-1.5 py-0.5 bg-white border border-slate-200 rounded text-slate-700 font-medium">SDIT Bina Insan</span>
-                            <span class="px-1.5 py-0.5 bg-white border border-slate-200 rounded text-slate-700 font-medium">SDN Sentul 4</span>
-                            <span class="px-1.5 py-0.5 bg-white border border-slate-200 rounded text-slate-700 font-medium">SDN Kragilan 5</span>
-                            <span class="px-1.5 py-0.5 bg-white border border-slate-200 rounded text-slate-700 font-medium">SDN Kragilan 6</span>
-                        </div>
-                    </div>
-                </div>
 
-                <!-- Sekolah 4 -->
-                <div class="p-4 rounded-xl border border-emerald-200 bg-emerald-50/30 flex flex-col justify-between gap-3">
-                    <div class="flex items-start justify-between gap-2">
-                        <div>
-                            <div class="flex items-center gap-2">
-                                <span class="text-xs font-extrabold text-slate-400">#04</span>
-                                <span class="px-2 py-0.5 text-[10px] font-bold rounded bg-blue-100 text-blue-800">SD</span>
+                    <!-- Sekolah 2 -->
+                    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50 flex flex-col justify-between gap-3">
+                        <div class="flex items-start justify-between gap-2">
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-xs font-extrabold text-slate-400">#02</span>
+                                    <span class="px-2 py-0.5 text-[10px] font-bold rounded bg-teal-100 text-teal-800">SMP</span>
+                                </div>
+                                <h4 class="font-bold text-slate-900 text-sm mt-1">SMPIT Insan Harapan</h4>
+                                <p class="text-[11px] text-slate-500 mt-0.5">Kota Tangerang Selatan</p>
                             </div>
-                            <h4 class="font-bold text-slate-900 text-sm mt-1">SDN Sujung 2</h4>
-                            <p class="text-[11px] text-slate-500 mt-0.5">Kab. Serang</p>
-                        </div>
-                        <div class="flex flex-col items-end gap-1 shrink-0 text-right">
-                            <span class="px-2 py-0.5 text-[10px] font-semibold bg-banten-100 text-banten-800 rounded-md">✓ Bimtek: Minggu, 6 Sept 2026</span>
-                            <span class="px-2 py-0.5 text-[10px] font-semibold bg-emerald-100 text-emerald-800 rounded-md">✓ Pendampingan: Kamis, 24 Sept 2026</span>
-                        </div>
-                    </div>
-                    <div class="pt-2.5 border-t border-emerald-200/60 text-[11px]">
-                        <span class="font-semibold text-slate-600 block mb-1">Sekolah Peserta Bimtek (5):</span>
-                        <div class="flex flex-wrap gap-1">
-                            <span class="px-1.5 py-0.5 bg-white border border-slate-200 rounded text-slate-700 font-medium">SDN Cikeli</span>
-                            <span class="px-1.5 py-0.5 bg-white border border-slate-200 rounded text-slate-700 font-medium">SDN Gusguntur</span>
-                            <span class="px-1.5 py-0.5 bg-white border border-slate-200 rounded text-slate-700 font-medium">SDN Sujung 2</span>
-                            <span class="px-1.5 py-0.5 bg-white border border-slate-200 rounded text-slate-700 font-medium">SDN Lempuyang 2</span>
-                            <span class="px-1.5 py-0.5 bg-white border border-slate-200 rounded text-slate-700 font-medium">SDN Bendung 1</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Sekolah 5 -->
-                <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/60 flex flex-col justify-between gap-3">
-                    <div class="flex items-start justify-between gap-2">
-                        <div>
-                            <div class="flex items-center gap-2">
-                                <span class="text-xs font-extrabold text-slate-400">#05</span>
-                                <span class="px-2 py-0.5 text-[10px] font-bold rounded bg-teal-100 text-teal-800">SMP</span>
+                            <div class="flex flex-col items-end gap-1 shrink-0 text-right">
+                                <span class="px-2 py-0.5 text-[10px] font-semibold bg-banten-100 text-banten-800 rounded-md">✓ Bimtek: Jumat, 28 Agt 2026</span>
+                                <span class="px-2 py-0.5 text-[10px] font-medium bg-slate-200/70 text-slate-500 rounded-md">— Non-Pendampingan</span>
                             </div>
-                            <h4 class="font-bold text-slate-900 text-sm mt-1">SMP Daar El-Rofa</h4>
-                            <p class="text-[11px] text-slate-500 mt-0.5">Kab. Lebak</p>
                         </div>
-                        <div class="flex flex-col items-end gap-1 shrink-0 text-right">
-                            <span class="px-2 py-0.5 text-[10px] font-semibold bg-banten-100 text-banten-800 rounded-md">✓ Bimtek: Kamis, 10 Sept 2026</span>
-                            <span class="px-2 py-0.5 text-[10px] font-medium bg-slate-200 text-slate-600 rounded-md">— Non-Pendampingan</span>
-                        </div>
-                    </div>
-                    <div class="pt-2.5 border-t border-slate-200 text-[11px]">
-                        <span class="font-semibold text-slate-600 block mb-1">Sekolah Peserta Bimtek (6):</span>
-                        <div class="flex flex-wrap gap-1">
-                            <span class="px-1.5 py-0.5 bg-white border border-slate-200 rounded text-slate-700 font-medium">SMP Daar El Rofa'</span>
-                            <span class="px-1.5 py-0.5 bg-white border border-slate-200 rounded text-slate-700 font-medium">SMP Negeri 3 Leuwidamar</span>
-                            <span class="px-1.5 py-0.5 bg-white border border-slate-200 rounded text-slate-700 font-medium">SMP Mulia Hati Insani</span>
-                            <span class="px-1.5 py-0.5 bg-white border border-slate-200 rounded text-slate-700 font-medium">SMPT ALQUDWAH</span>
-                            <span class="px-1.5 py-0.5 bg-white border border-slate-200 rounded text-slate-700 font-medium">SMPN 3 Warunggunung</span>
-                            <span class="px-1.5 py-0.5 bg-white border border-slate-200 rounded text-slate-700 font-medium">SMPS Bina Bakti Cimarga</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Sekolah 6 -->
-                <div class="p-4 rounded-xl border border-emerald-200 bg-emerald-50/30 flex flex-col justify-between gap-3">
-                    <div class="flex items-start justify-between gap-2">
-                        <div>
-                            <div class="flex items-center gap-2">
-                                <span class="text-xs font-extrabold text-slate-400">#06</span>
-                                <span class="px-2 py-0.5 text-[10px] font-bold rounded bg-indigo-100 text-indigo-800">SMA</span>
+                        <div class="pt-2.5 border-t border-slate-200/70 text-[11px]">
+                            <span class="font-semibold text-slate-600 block mb-1">Sekolah Peserta Bimtek (3):</span>
+                            <div class="flex flex-wrap gap-1">
+                                <span class="px-1.5 py-0.5 bg-white border border-slate-200 rounded text-slate-700 font-medium">SMP IT Insan Harapan</span>
+                                <span class="px-1.5 py-0.5 bg-white border border-slate-200 rounded text-slate-700 font-medium">SMP Islam Al Khaeriyah</span>
+                                <span class="px-1.5 py-0.5 bg-white border border-slate-200 rounded text-slate-700 font-medium">SMP Muslim Asia Afrika</span>
                             </div>
-                            <h4 class="font-bold text-slate-900 text-sm mt-1">SMAS Katolik Mater Dei</h4>
-                            <p class="text-[11px] text-slate-500 mt-0.5">Kota Tangerang Selatan</p>
-                        </div>
-                        <div class="flex flex-col items-end gap-1 shrink-0 text-right">
-                            <span class="px-2 py-0.5 text-[10px] font-semibold bg-banten-100 text-banten-800 rounded-md">✓ Bimtek: Minggu, 13 Sept 2026</span>
-                            <span class="px-2 py-0.5 text-[10px] font-semibold bg-emerald-100 text-emerald-800 rounded-md">✓ Pendampingan: Kamis, 26 Nov 2026</span>
                         </div>
                     </div>
-                    <div class="pt-2.5 border-t border-emerald-200/60 text-[11px]">
-                        <span class="font-semibold text-slate-600 block mb-1">Sekolah Peserta Bimtek (4):</span>
-                        <div class="flex flex-wrap gap-1">
-                            <span class="px-1.5 py-0.5 bg-white border border-slate-200 rounded text-slate-700 font-medium">SMAS Katolik Mater Dei</span>
-                            <span class="px-1.5 py-0.5 bg-white border border-slate-200 rounded text-slate-700 font-medium">SMAS Muhammadiyah 25 Pamulang</span>
-                            <span class="px-1.5 py-0.5 bg-white border border-slate-200 rounded text-slate-700 font-medium">SMA Al Adzkar</span>
-                            <span class="px-1.5 py-0.5 bg-white border border-slate-200 rounded text-slate-700 font-medium">SMAS Dharma Karya UT</span>
+
+                    <!-- Sekolah 3 -->
+                    <div class="p-4 rounded-xl border border-emerald-200 bg-emerald-50/30 flex flex-col justify-between gap-3">
+                        <div class="flex items-start justify-between gap-2">
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-xs font-extrabold text-slate-400">#03</span>
+                                    <span class="px-2 py-0.5 text-[10px] font-bold rounded bg-blue-100 text-blue-800">SD</span>
+                                </div>
+                                <h4 class="font-bold text-slate-900 text-sm mt-1">SDN Kragilan 1</h4>
+                                <p class="text-[11px] text-slate-500 mt-0.5">Kabupaten Serang</p>
+                            </div>
+                            <div class="flex flex-col items-end gap-1 shrink-0 text-right">
+                                <span class="px-2 py-0.5 text-[10px] font-semibold bg-banten-100 text-banten-800 rounded-md">✓ Bimtek: Kamis, 3 Sept 2026</span>
+                                <span class="px-2 py-0.5 text-[10px] font-semibold bg-emerald-100 text-emerald-800 rounded-md">✓ Pendampingan: Jumat, 18 Sept 2026</span>
+                            </div>
+                        </div>
+                        <div class="pt-2.5 border-t border-emerald-200/60 text-[11px]">
+                            <span class="font-semibold text-slate-600 block mb-1">Sekolah Peserta Bimtek (5):</span>
+                            <div class="flex flex-wrap gap-1">
+                                <span class="px-1.5 py-0.5 bg-white border border-slate-200 rounded text-slate-700 font-medium">SDN Kragilan 1</span>
+                                <span class="px-1.5 py-0.5 bg-white border border-slate-200 rounded text-slate-700 font-medium">SDIT Bina Insan</span>
+                                <span class="px-1.5 py-0.5 bg-white border border-slate-200 rounded text-slate-700 font-medium">SDN Sentul 4</span>
+                                <span class="px-1.5 py-0.5 bg-white border border-slate-200 rounded text-slate-700 font-medium">SDN Kragilan 5</span>
+                                <span class="px-1.5 py-0.5 bg-white border border-slate-200 rounded text-slate-700 font-medium">SDN Kragilan 6</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sekolah 4 -->
+                    <div class="p-4 rounded-xl border border-emerald-200 bg-emerald-50/30 flex flex-col justify-between gap-3">
+                        <div class="flex items-start justify-between gap-2">
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-xs font-extrabold text-slate-400">#04</span>
+                                    <span class="px-2 py-0.5 text-[10px] font-bold rounded bg-blue-100 text-blue-800">SD</span>
+                                </div>
+                                <h4 class="font-bold text-slate-900 text-sm mt-1">SDN Sujung 2</h4>
+                                <p class="text-[11px] text-slate-500 mt-0.5">Kabupaten Serang</p>
+                            </div>
+                            <div class="flex flex-col items-end gap-1 shrink-0 text-right">
+                                <span class="px-2 py-0.5 text-[10px] font-semibold bg-banten-100 text-banten-800 rounded-md">✓ Bimtek: Minggu, 6 Sept 2026</span>
+                                <span class="px-2 py-0.5 text-[10px] font-semibold bg-emerald-100 text-emerald-800 rounded-md">✓ Pendampingan: Kamis, 24 Sept 2026</span>
+                            </div>
+                        </div>
+                        <div class="pt-2.5 border-t border-emerald-200/60 text-[11px]">
+                            <span class="font-semibold text-slate-600 block mb-1">Sekolah Peserta Bimtek (5):</span>
+                            <div class="flex flex-wrap gap-1">
+                                <span class="px-1.5 py-0.5 bg-white border border-slate-200 rounded text-slate-700 font-medium">SDN Cikeli</span>
+                                <span class="px-1.5 py-0.5 bg-white border border-slate-200 rounded text-slate-700 font-medium">SDN Gusguntur</span>
+                                <span class="px-1.5 py-0.5 bg-white border border-slate-200 rounded text-slate-700 font-medium">SDN Sujung 2</span>
+                                <span class="px-1.5 py-0.5 bg-white border border-slate-200 rounded text-slate-700 font-medium">SDN Lempuyang 2</span>
+                                <span class="px-1.5 py-0.5 bg-white border border-slate-200 rounded text-slate-700 font-medium">SDN Bendung 1</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sekolah 5 -->
+                    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50 flex flex-col justify-between gap-3">
+                        <div class="flex items-start justify-between gap-2">
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-xs font-extrabold text-slate-400">#05</span>
+                                    <span class="px-2 py-0.5 text-[10px] font-bold rounded bg-teal-100 text-teal-800">SMP</span>
+                                </div>
+                                <h4 class="font-bold text-slate-900 text-sm mt-1">SMP Daar El-Rofa</h4>
+                                <p class="text-[11px] text-slate-500 mt-0.5">Kabupaten Lebak</p>
+                            </div>
+                            <div class="flex flex-col items-end gap-1 shrink-0 text-right">
+                                <span class="px-2 py-0.5 text-[10px] font-semibold bg-banten-100 text-banten-800 rounded-md">✓ Bimtek: Kamis, 10 Sept 2026</span>
+                                <span class="px-2 py-0.5 text-[10px] font-medium bg-slate-200/70 text-slate-500 rounded-md">— Non-Pendampingan</span>
+                            </div>
+                        </div>
+                        <div class="pt-2.5 border-t border-slate-200/70 text-[11px]">
+                            <span class="font-semibold text-slate-600 block mb-1">Sekolah Peserta Bimtek (6):</span>
+                            <div class="flex flex-wrap gap-1">
+                                <span class="px-1.5 py-0.5 bg-white border border-slate-200 rounded text-slate-700 font-medium">SMP Daar El Rofa'</span>
+                                <span class="px-1.5 py-0.5 bg-white border border-slate-200 rounded text-slate-700 font-medium">SMP Negeri 3 Leuwidamar</span>
+                                <span class="px-1.5 py-0.5 bg-white border border-slate-200 rounded text-slate-700 font-medium">SMP Mulia Hati Insani</span>
+                                <span class="px-1.5 py-0.5 bg-white border border-slate-200 rounded text-slate-700 font-medium">SMPT ALQUDWAH</span>
+                                <span class="px-1.5 py-0.5 bg-white border border-slate-200 rounded text-slate-700 font-medium">SMPN 3 Warunggunung</span>
+                                <span class="px-1.5 py-0.5 bg-white border border-slate-200 rounded text-slate-700 font-medium">SMPS Bina Bakti Cimarga</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sekolah 6 -->
+                    <div class="p-4 rounded-xl border border-emerald-200 bg-emerald-50/30 flex flex-col justify-between gap-3">
+                        <div class="flex items-start justify-between gap-2">
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-xs font-extrabold text-slate-400">#06</span>
+                                    <span class="px-2 py-0.5 text-[10px] font-bold rounded bg-indigo-100 text-indigo-800">SMA</span>
+                                </div>
+                                <h4 class="font-bold text-slate-900 text-sm mt-1">SMAS Katolik Mater Dei</h4>
+                                <p class="text-[11px] text-slate-500 mt-0.5">Kota Tangerang Selatan</p>
+                            </div>
+                            <div class="flex flex-col items-end gap-1 shrink-0 text-right">
+                                <span class="px-2 py-0.5 text-[10px] font-semibold bg-banten-100 text-banten-800 rounded-md">✓ Bimtek: Minggu, 13 Sept 2026</span>
+                                <span class="px-2 py-0.5 text-[10px] font-semibold bg-emerald-100 text-emerald-800 rounded-md">✓ Pendampingan: Kamis, 26 Nov 2026</span>
+                            </div>
+                        </div>
+                        <div class="pt-2.5 border-t border-emerald-200/60 text-[11px]">
+                            <span class="font-semibold text-slate-600 block mb-1">Sekolah Peserta Bimtek (4):</span>
+                            <div class="flex flex-wrap gap-1">
+                                <span class="px-1.5 py-0.5 bg-white border border-slate-200 rounded text-slate-700 font-medium">SMAS Katolik Mater Dei</span>
+                                <span class="px-1.5 py-0.5 bg-white border border-slate-200 rounded text-slate-700 font-medium">SMAS Muhammadiyah 25 Pamulang</span>
+                                <span class="px-1.5 py-0.5 bg-white border border-slate-200 rounded text-slate-700 font-medium">SMA Al Adzkar</span>
+                                <span class="px-1.5 py-0.5 bg-white border border-slate-200 rounded text-slate-700 font-medium">SMAS Dharma Karya UT</span>
+                            </div>
                         </div>
                     </div>
                 </div>
-            </div>
-        </section>
+            </section>
+        </div>
 
-        <!-- BAGIAN BARU: SINTESIS EVALUASI PRE-TEST & POST-TEST BIMTEK (6 LOKASI) -->
-        <section id="prepost" class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm space-y-6">
-            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-slate-100">
-                <div>
-                    <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Evaluasi Peningkatan Kompetensi (BPMP Banten)</span>
-                    <h3 class="text-lg font-bold text-slate-900 mt-0.5">Sintesis Hasil Pre-Test & Post-Test Bimtek (6 Lokasi Penyelenggara)</h3>
-                    <p class="text-xs text-slate-500 mt-0.5">Analisis peningkatan pemahaman peserta berdasarkan rekapitulasi instrumen Pre-Test dan Post-Test BPMP Provinsi Banten (Kerangka Pembelajaran Mendalam, Ruang Murid, Canva AI, dan PID).</p>
-                </div>
-                <div class="flex items-center gap-2 shrink-0">
-                    <div class="px-3.5 py-2 rounded-xl bg-indigo-50 border border-indigo-100 text-right">
-                        <span class="text-[10px] font-bold uppercase tracking-wider text-indigo-500 block">Rata-Rata Keseluruhan (6 Lokasi)</span>
-                        <span class="text-sm font-extrabold text-indigo-800">55,7 → 87,9 <span class="text-xs font-semibold text-emerald-600">(+32,2 Poin)</span></span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Grid Grafik Pre-Post & Poin Sintesis -->
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-                <!-- Grafik Perbandingan Pre vs Post -->
-                <div class="lg:col-span-7 bg-slate-50/70 rounded-xl p-4 border border-slate-200/70">
-                    <div class="flex items-center justify-between mb-3">
-                        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-700">Distribusi Skor Rata-Rata Pre-Test vs Post-Test per Titik</h4>
-                        <span class="text-[11px] text-slate-500">Skala 0 – 100 (BPMP Banten)</span>
-                    </div>
-                    <div class="relative h-64 w-full">
-                        <canvas id="prePostChart"></canvas>
-                    </div>
-                </div>
-
-                <!-- 3 Temuan Kunci Pre-Post -->
-                <div class="lg:col-span-5 space-y-3">
-                    <div class="p-4 rounded-xl bg-blue-50/60 border border-blue-100">
-                        <div class="flex items-center gap-2 mb-1">
-                            <span class="w-6 h-6 rounded-lg bg-blue-600 text-white text-xs font-bold flex items-center justify-center">1</span>
-                            <h4 class="text-sm font-bold text-slate-900">Pergeseran Kuadran Kompetensi Awal ke Mahir</h4>
-                        </div>
-                        <p class="text-xs text-slate-600 leading-relaxed">
-                            Pada fase <em>Pre-Test</em>, mayoritas responden berada pada kategori <strong>Cukup (rata-rata 55,7)</strong> dengan variasi penguasaan awal antar-wilayah (51,4 di Kab. Lebak hingga 61,5 di Kota Tangsel). Pasca-Bimtek, skor melonjak ke kategori <strong>Sangat Baik (rata-rata 87,9)</strong>.
-                        </p>
-                    </div>
-
-                    <div class="p-4 rounded-xl bg-emerald-50/60 border border-emerald-100">
-                        <div class="flex items-center gap-2 mb-1">
-                            <span class="w-6 h-6 rounded-lg bg-emerald-600 text-white text-xs font-bold flex items-center justify-center">2</span>
-                            <h4 class="text-sm font-bold text-slate-900">Penguatan Desain Pembelajaran Mendalam & AI</h4>
-                        </div>
-                        <p class="text-xs text-slate-600 leading-relaxed">
-                            Butir soal terkait <strong>integrasi Ruang Murid, pemanfaatan Canva AI untuk asesmen interaktif, serta prinsip Pembelajaran Mendalam</strong> (berkesadaran, bermakna, menggembirakan) mencatat lonjakan akurasi jawaban tertinggi di seluruh titik lokasi.
-                        </p>
-                    </div>
-
-                    <div class="p-4 rounded-xl bg-amber-50/60 border border-amber-100">
-                        <div class="flex items-center gap-2 mb-1">
-                            <span class="w-6 h-6 rounded-lg bg-amber-500 text-white text-xs font-bold flex items-center justify-center">3</span>
-                            <h4 class="text-sm font-bold text-slate-900">Kesiapan Implementasi & Efek Pengimbasan</h4>
-                        </div>
-                        <p class="text-xs text-slate-600 leading-relaxed">
-                            Peningkatan rata-rata sebesar <strong>+32,2 poin (57,8% kenaikan relatif)</strong> membuktikan efektivitas metode praktik langsung (<em>hands-on</em>) PID, yang menjadi modal utama keberhasilan implementasi di 4 sekolah pendampingan.
-                        </p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Tabel Rekapitulasi Pre-Post per Lokasi -->
-            <div class="overflow-x-auto pt-2">
-                <table class="w-full text-left border-collapse">
-                    <thead>
-                        <tr class="bg-slate-50 border-y border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                            <th class="py-3 px-4">Lokasi Penyelenggara</th>
-                            <th class="py-3 px-4">Jenjang & Wilayah</th>
-                            <th class="py-3 px-4 text-center">Skor Pre-Test</th>
-                            <th class="py-3 px-4 text-center">Skor Post-Test</th>
-                            <th class="py-3 px-4 text-center">Peningkatan (Gain)</th>
-                            <th class="py-3 px-4">Interpretasi & Dimensi Kompetensi Menonjol</th>
-                        </tr>
-                    </thead>
-                    <tbody id="prePostTableBody" class="divide-y divide-slate-100 text-xs">
-                        <!-- Diisi otomatis oleh JavaScript -->
-                    </tbody>
-                </table>
-            </div>
-        </section>
-
-        <!-- BAGIAN 2: VISUALISASI ANALITIK (CHARTS) -->
-        <section id="visualisasi" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-            <!-- Grafik 1: Pemanfaatan Teknologi & Platform Digital -->
-            <div class="lg:col-span-6 bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm flex flex-col justify-between">
-                <div>
-                    <div class="flex items-center justify-between mb-1">
-                        <h3 class="text-base font-bold text-slate-900">Ekosistem Teknologi pada 4 Sekolah Dampingan</h3>
-                        <span class="text-xs font-medium text-slate-400">Frekuensi di 4 Sekolah</span>
-                    </div>
-                    <p class="text-xs text-slate-500 mb-4">Pemetaan alat bantu digital yang diterapkan pada SDIT Al Hujjaj, SDN Kragilan 1, SDN Sujung 2, dan SMAS Mater Dei.</p>
-                </div>
-                <div class="relative h-64 w-full">
-                    <canvas id="platformChart"></canvas>
-                </div>
-                <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-500 flex items-center gap-2">
-                    <i class="ph-fill ph-info text-banten-600 text-base"></i>
-                    <span>Canva/Canva AI dan PID digunakan di 100% sekolah dampingan; Ruang Murid dominan pada jenjang SD.</span>
-                </div>
-            </div>
-
-            <!-- Grafik 2: Pemetaan Kendala Utama & Data Kuantitatif Guru -->
-            <div class="lg:col-span-6 bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm flex flex-col justify-between">
-                <div>
-                    <div class="flex items-center justify-between mb-1">
-                        <h3 class="text-base font-bold text-slate-900">Analisis Klaster Kendala Implementasi</h3>
-                        <span class="text-xs font-medium text-slate-400">Sintesis 4 Sekolah Dampingan</span>
-                    </div>
-                    <p class="text-xs text-slate-500 mb-4">Persentase kemunculan hambatan teknis, pedagogis, dan manajemen pasca-implementasi.</p>
-                </div>
-                <div class="relative h-64 w-full">
-                    <canvas id="kendalaChart"></canvas>
-                </div>
-                <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-500 flex items-center gap-2">
-                    <i class="ph-fill ph-trend-up text-amber-600 text-base"></i>
-                    <span>Keterbatasan jumlah PID dan kesenjangan kompetensi guru menjadi dua isu utama di lapangan.</span>
-                </div>
-            </div>
-        </section>
-
-        <!-- BAGIAN 3: EKSPLORASI PROFIL & ANALISIS SWOT PER SEKOLAH (INTERAKTIF) -->
-        <section id="sekolah" class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
-            <div class="p-6 border-b border-slate-200">
-                <div>
-                    <h3 class="text-lg font-bold text-slate-900">Matriks 6 Sekolah Bimtek & 4 Sekolah Pendampingan</h3>
-                    <p class="text-xs text-slate-500 mt-0.5">Klik tombol SWOT & RTL pada 4 sekolah pendampingan untuk melihat detail analisis SWOT dan rencana tindak lanjut.</p>
-                </div>
-            </div>
-
-            <!-- Tabel Responsif -->
-            <div class="overflow-x-auto">
-                <table class="w-full text-left border-collapse">
-                    <thead>
-                        <tr class="bg-slate-50/80 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                            <th class="py-3.5 px-6">Satuan Pendidikan</th>
-                            <th class="py-3.5 px-4">Jenjang & Jadwal Kegiatan</th>
-                            <th class="py-3.5 px-4">Mapel & Topik Implementasi</th>
-                            <th class="py-3.5 px-4">Teknologi Utama</th>
-                            <th class="py-3.5 px-4">Kendala Dominan</th>
-                            <th class="py-3.5 px-6 text-right">Aksi</th>
-                        </tr>
-                    </thead>
-                    <tbody id="sekolahTableBody" class="divide-y divide-slate-100 text-sm">
-                        <!-- Diisi secara dinamis oleh JavaScript -->
-                    </tbody>
-                </table>
-            </div>
-        </section>
-
-        <!-- BAGIAN 4: 5 KEGIATAN RTL PASCA-BIMTEK (FOKUS 4 SEKOLAH PENDAMPINGAN) -->
-        <section id="rtl-pasca-bimtek" class="space-y-4">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
-                <div>
-                    <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">Tindak Lanjut Pasca-Bimtek</span>
-                    <h3 class="text-lg font-bold text-slate-900">5 Klaster Kegiatan RTL & Persentase Keterlaksanaan</h3>
-                </div>
-                <p class="text-xs text-slate-500">Sintesis & rasio ketercapaian dari 4 sekolah pendampingan (SDIT Al Hujjaj, SDN Kragilan 1, SDN Sujung 2, SMAS Mater Dei).</p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
-                <!-- RTL 1 -->
-                <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm flex flex-col justify-between">
+        <!-- HALAMAN 3: SINTESIS EVALUASI PRE-TEST & POST-TEST BIMTEK (6 LOKASI) -->
+        <div id="page-prepost" class="page-section hidden fade-in">
+            <section class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <div>
-                        <div class="flex items-center justify-between gap-2 mb-2.5">
-                            <span class="inline-block px-2.5 py-1 text-[11px] font-bold bg-blue-50 text-blue-700 rounded-lg">Kegiatan RTL #1</span>
-                            <span class="text-sm font-extrabold text-blue-700">100%</span>
-                        </div>
-                        <div class="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden mb-3">
-                            <div class="bg-blue-600 h-full rounded-full" style="width: 100%"></div>
-                        </div>
-                        <h4 class="font-bold text-slate-900 text-sm mb-1.5">Pengimbasan Rekan Sejawat</h4>
-                        <p class="text-xs text-slate-600 leading-relaxed">
-                            Diseminasi praktik baik pemanfaatan PID, Canva, dan Ruang Murid melalui Kombel/IHT internal sekolah.
-                        </p>
+                        <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Evaluasi Hasil Belajar Peserta Bimtek (Instrumen BPMP Banten)</span>
+                        <h3 class="text-lg font-bold text-slate-900">Sintesis Capaian Pre-Test & Post-Test (6 Lokasi Penyelenggara)</h3>
                     </div>
-                    <div class="mt-3 pt-2.5 border-t border-slate-100 text-[11px] font-semibold text-banten-700">
-                        4 dari 4 Sekolah (100% Terlaksana)
+                    <div class="flex flex-wrap items-center gap-2 text-xs">
+                        <span class="px-2.5 py-1 rounded-lg bg-blue-50 text-blue-800 border border-blue-200 font-semibold">Total Peserta: 104 Orang (26 Sekolah)</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-semibold">Rata-rata Pre: 55,7</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 font-bold">Rata-rata Post: 87,9 (+32,2 Poin)</span>
                     </div>
                 </div>
 
-                <!-- RTL 2 -->
-                <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm flex flex-col justify-between">
+                <!-- Grid Grafik Pre-Post & Poin Sintesis BPMP Banten -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                    <div class="lg:col-span-7 bg-slate-50/70 p-4 rounded-xl border border-slate-200/70">
+                        <div class="chart-container" style="height: 260px;">
+                            <canvas id="prePostChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-5 space-y-3">
+                        <div class="p-3.5 rounded-xl bg-indigo-50/70 border border-indigo-100">
+                            <h4 class="text-xs font-bold uppercase tracking-wider text-indigo-800 mb-1">1. Pergeseran Paradigma Pedagogis (Pembelajaran Mendalam)</h4>
+                            <p class="text-xs text-slate-700 leading-relaxed">
+                                Pada instrumen <strong>Pre-Test BPMP Banten</strong>, mayoritas peserta masih menyamakan digitalisasi dengan pemindahan buku ke layar (skor awal rata-rata <strong>55,7</strong>). Setelah praktik Bimtek, <strong>Post-Test</strong> melonjak ke <strong>87,9 (+57,8% kenaikan relatif)</strong> dengan penguasaan prinsip <em>berkesadaran, bermakna, dan menggembirakan</em>.
+                            </p>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-100">
+                            <h4 class="text-xs font-bold uppercase tracking-wider text-emerald-800 mb-1">2. Penguasaan Ekosistem Ruang Murid & Canva AI</h4>
+                            <p class="text-xs text-slate-700 leading-relaxed">
+                                Peningkatan skor tertinggi tercatat pada indikator kurasi konten <strong>Ruang Murid</strong> sebagai sumber belajar kontekstual serta pemanfaatan fitur <strong>Canva AI</strong> untuk menyusun bahan ajar interaktif yang siap dioperasikan di layar sentuh <strong>PID</strong>.
+                            </p>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-amber-50/70 border border-amber-100">
+                            <h4 class="text-xs font-bold uppercase tracking-wider text-amber-800 mb-1">3. Efektivitas Lintas Wilayah & Jenjang</h4>
+                            <p class="text-xs text-slate-700 leading-relaxed">
+                                Kenaikan tertinggi dicapai oleh peserta klaster <strong>SMP Daar El-Rofa (+33,9 poin)</strong> di Kab. Lebak dan <strong>SDN Kragilan 1 (+33,7 poin)</strong> di Kab. Serang, membuktikan metode praktik langsung efektif menjembatani kesenjangan literasi digital awal antarwilayah.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tabel Ringkas Pre-Post per Lokasi Penyelenggara -->
+                <div class="overflow-x-auto border border-slate-200 rounded-xl">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                                <th class="py-3 px-4">Lokasi & Sekolah Klaster Peserta</th>
+                                <th class="py-3 px-4">Wilayah</th>
+                                <th class="py-3 px-4 text-center">Rerata Pre-Test</th>
+                                <th class="py-3 px-4 text-center">Rerata Post-Test</th>
+                                <th class="py-3 px-4 text-center">Kenaikan (Gain)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="prePostTableBody" class="divide-y divide-slate-100 text-xs">
+                            <!-- Diisi otomatis oleh JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+
+        <!-- HALAMAN 4: VISUALISASI ANALITIK (CHARTS) -->
+        <div id="page-visualisasi" class="page-section hidden fade-in">
+            <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Grafik 1: Adopsi Teknologi & Platform (4 Sekolah Pendampingan) -->
+                <div class="lg:col-span-7 bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm flex flex-col justify-between">
                     <div>
-                        <div class="flex items-center justify-between gap-2 mb-2.5">
-                            <span class="inline-block px-2.5 py-1 text-[11px] font-bold bg-indigo-50 text-indigo-700 rounded-lg">Kegiatan RTL #2</span>
-                            <span class="text-sm font-extrabold text-indigo-700">75%</span>
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="text-xs font-bold uppercase tracking-wider text-banten-600">Ekosistem Teknologi</span>
+                            <span class="text-xs text-slate-400">Basis: 4 Sekolah Pendampingan</span>
                         </div>
-                        <div class="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden mb-3">
-                            <div class="bg-indigo-600 h-full rounded-full" style="width: 75%"></div>
-                        </div>
-                        <h4 class="font-bold text-slate-900 text-sm mb-1.5">Tata Kelola & Jadwal PID</h4>
-                        <p class="text-xs text-slate-600 leading-relaxed">
-                            Penyusunan jadwal rotasi PID bersama Sarpras serta sistem kelompok kecil agar seluruh rombel terlayani merata.
-                        </p>
+                        <h3 class="text-lg font-bold text-slate-900">Tingkat Pemanfaatan Platform & Perangkat</h3>
+                        <p class="text-xs text-slate-500 mb-4">Urutan adopsi teknologi utama selama pendampingan pasca-implementasi.</p>
                     </div>
-                    <div class="mt-3 pt-2.5 border-t border-slate-100 text-[11px] font-semibold text-indigo-700">
-                        3 dari 4 Sekolah (75% Terjadwal)
+                    <div class="chart-container">
+                        <canvas id="techChart"></canvas>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-500 flex items-center gap-2">
+                        <i class="ph-fill ph-info text-banten-600 text-base"></i>
+                        <span>Ruang Murid, Canva/AI, dan PID menjadi tiga pilar utama dalam praktik pembelajaran digital di kelas.</span>
                     </div>
                 </div>
 
-                <!-- RTL 3 -->
-                <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm flex flex-col justify-between">
+                <!-- Grafik 2: Pemetaan Klaster Kendala -->
+                <div class="lg:col-span-5 bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm flex flex-col justify-between">
                     <div>
-                        <div class="flex items-center justify-between gap-2 mb-2.5">
-                            <span class="inline-block px-2.5 py-1 text-[11px] font-bold bg-emerald-50 text-emerald-700 rounded-lg">Kegiatan RTL #3</span>
-                            <span class="text-sm font-extrabold text-emerald-700">100%</span>
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="text-xs font-bold uppercase tracking-wider text-rose-600">Analisis Hambatan</span>
+                            <span class="text-xs text-slate-400">Klaster SWOT</span>
                         </div>
-                        <div class="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden mb-3">
-                            <div class="bg-emerald-600 h-full rounded-full" style="width: 100%"></div>
-                        </div>
-                        <h4 class="font-bold text-slate-900 text-sm mb-1.5">Produksi Media & Bank Aset</h4>
-                        <p class="text-xs text-slate-600 leading-relaxed">
-                            Pelatihan pembuatan media interaktif Canva/AI, kurasi konten Ruang Murid, dan repositori materi digital bersama.
-                        </p>
+                        <h3 class="text-lg font-bold text-slate-900">Faktor Penghambat Implementasi</h3>
+                        <p class="text-xs text-slate-500 mb-4">Proporsi isu teknis, SDM, dan manajerial yang dilaporkan di LK 2.</p>
                     </div>
-                    <div class="mt-3 pt-2.5 border-t border-slate-100 text-[11px] font-semibold text-emerald-700">
-                        4 dari 4 Sekolah (100% Menghasilkan)
+                    <div class="chart-container">
+                        <canvas id="barrierChart"></canvas>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-500 flex items-center gap-2">
+                        <i class="ph-fill ph-trend-up text-amber-600 text-base"></i>
+                        <span>Keterbatasan jumlah PID dan kesenjangan kompetensi guru menjadi dua isu utama di lapangan.</span>
                     </div>
                 </div>
+            </section>
+        </div>
 
-                <!-- RTL 4 -->
-                <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm flex flex-col justify-between">
+        <!-- HALAMAN 5: EKSPLORASI PROFIL & ANALISIS SWOT PER SEKOLAH (INTERAKTIF) -->
+        <div id="page-sekolah" class="page-section hidden fade-in">
+            <section class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+                <div class="p-6 border-b border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-4">
                     <div>
-                        <div class="flex items-center justify-between gap-2 mb-2.5">
-                            <span class="inline-block px-2.5 py-1 text-[11px] font-bold bg-amber-50 text-amber-700 rounded-lg">Kegiatan RTL #4</span>
-                            <span class="text-sm font-extrabold text-amber-700">100%</span>
-                        </div>
-                        <div class="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden mb-3">
-                            <div class="bg-amber-500 h-full rounded-full" style="width: 100%"></div>
-                        </div>
-                        <h4 class="font-bold text-slate-900 text-sm mb-1.5">Implementasi KBM & Mitigasi</h4>
-                        <p class="text-xs text-slate-600 leading-relaxed">
-                            Penerapan pembelajaran mendalam berbasis digital di kelas dilengkapi persiapan konten <em>offline</em> saat jaringan terkendala.
-                        </p>
-                    </div>
-                    <div class="mt-3 pt-2.5 border-t border-slate-100 text-[11px] font-semibold text-amber-700">
-                        4 dari 4 Sekolah (100% Terimplementasi)
+                        <span class="text-xs font-bold uppercase tracking-wider text-banten-600">Data Satuan Pendidikan</span>
+                        <h3 class="text-lg font-bold text-slate-900">Matriks 6 Sekolah Bimtek & 4 Sekolah Pendampingan</h3>
+                        <p class="text-xs text-slate-500 mt-0.5">Klik tombol <strong>"SWOT & RTL"</strong> pada 4 sekolah pendampingan untuk melihat analisis dan jadwal pelaksanaannya.</p>
                     </div>
                 </div>
 
-                <!-- RTL 5 -->
-                <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center justify-between gap-2 mb-2.5">
-                            <span class="inline-block px-2.5 py-1 text-[11px] font-bold bg-purple-50 text-purple-700 rounded-lg">Kegiatan RTL #5</span>
-                            <span class="text-sm font-extrabold text-purple-700">75%</span>
-                        </div>
-                        <div class="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden mb-3">
-                            <div class="bg-purple-600 h-full rounded-full" style="width: 75%"></div>
-                        </div>
-                        <h4 class="font-bold text-slate-900 text-sm mb-1.5">Evaluasi & Pelaporan RTL</h4>
-                        <p class="text-xs text-slate-600 leading-relaxed">
-                            Refleksi hasil belajar siswa, pendampingan lanjutan bagi guru yang kesulitan, dan dokumentasi portofolio praktik baik.
-                        </p>
-                    </div>
-                    <div class="mt-3 pt-2.5 border-t border-slate-100 text-[11px] font-semibold text-purple-700">
-                        3 dari 4 Sekolah (75% Terdokumentasi)
-                    </div>
+                <!-- Tabel Responsif -->
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-50/80 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                                <th class="py-3.5 px-5">Satuan Pendidikan</th>
+                                <th class="py-3.5 px-4">Jenjang & Jadwal</th>
+                                <th class="py-3.5 px-4">Status Kegiatan</th>
+                                <th class="py-3.5 px-4">Teknologi Utama</th>
+                                <th class="py-3.5 px-4">Praktik Baik / Fokus</th>
+                                <th class="py-3.5 px-5 text-right">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="sekolahTableBody" class="divide-y divide-slate-100 text-sm">
+                            <!-- Diisi secara dinamis oleh JavaScript -->
+                        </tbody>
+                    </table>
                 </div>
-            </div>
-        </section>
+            </section>
+        </div>
 
-        <!-- BAGIAN 5: REKOMENDASI KEBIJAKAN & TINDAK LANJUT FASILITATOR -->
-        <section id="rekomendasi" class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200/80 shadow-sm">
-            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-100">
-                <div>
-                    <span class="text-xs font-bold uppercase tracking-wider text-banten-600">Rekomendasi Strategis</span>
+        <!-- HALAMAN 6: REKOMENDASI KEBIJAKAN & TINDAK LANJUT FASILITATOR -->
+        <div id="page-rekomendasi" class="page-section hidden fade-in">
+            <section class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200/80 shadow-sm">
+                <div class="max-w-3xl mb-6">
+                    <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Rekomendasi Strategis</span>
                     <h3 class="text-xl font-bold text-slate-900 mt-1">Pendampingan Tahap Lanjutan</h3>
-                </div>
-                <span class="inline-flex items-center gap-1.5 text-xs font-semibold bg-banten-50 text-banten-700 px-3 py-1.5 rounded-xl border border-banten-200">
-                    <i class="ph-fill ph-compass"></i> Fokus: 6 Sekolah Bimtek & 4 Sekolah Dampingan
-                </span>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
-                <div class="flex gap-4">
-                    <div class="w-10 h-10 rounded-xl bg-banten-600 text-white font-bold flex items-center justify-center shrink-0 shadow-sm">1</div>
-                    <div>
-                        <h4 class="font-bold text-slate-900 text-sm sm:text-base">Standardisasi Jadwal Rotasi & Tata Kelola PID</h4>
-                        <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
-                            Mendorong sekolah dengan 1 unit PID (seperti SMAS Mater Dei dan SDN Kragilan 1) untuk menerbitkan <strong>Jadwal Kelas Digital</strong> di bawah koordinasi Sarpras agar pemanfaatannya merata di seluruh kelas dan mapel.
-                        </p>
-                    </div>
+                    <p class="text-sm text-slate-600 mt-1">
+                        Langkah strategis untuk memastikan keberlanjutan program pada 4 sekolah pendampingan maupun penguatan mandiri bagi 2 sekolah peserta Bimtek lainnya.
+                    </p>
                 </div>
 
-                <div class="flex gap-4">
-                    <div class="w-10 h-10 rounded-xl bg-banten-600 text-white font-bold flex items-center justify-center shrink-0 shadow-sm">2</div>
-                    <div>
-                        <h4 class="font-bold text-slate-900 text-sm sm:text-base">Pembangunan Bank Aset Digital Bersama (Shared Repository)</h4>
-                        <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
-                            Mengoptimalkan Kombel di SDIT Al Hujjaj, SDN Sujung 2, SDN Kragilan 1, dan SMAS Mater Dei untuk berbagi <em>template</em> Canva dan situs mikro (`my.canva.site`) guna memangkas waktu persiapan mengajar.
-                        </p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <!-- Rekomendasi 1 -->
+                    <div class="p-5 rounded-xl bg-slate-50 border border-slate-200/80 flex gap-4">
+                        <div class="w-10 h-10 rounded-xl bg-blue-600 text-white font-bold flex items-center justify-center shrink-0 shadow-sm">1</div>
+                        <div>
+                            <h4 class="font-bold text-slate-900 text-sm sm:text-base">Standardisasi Jadwal Rotasi & Tata Kelola PID</h4>
+                            <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+                                Mendorong sekolah dengan rasio 1 unit PID (SDIT Al Hujjaj, SDN Kragilan 1, SMAS Katolik Mater Dei) untuk menyusun jadwal rotasi resmi bersama Sarpras serta menerapkan model kelompok kecil agar akses siswa merata.
+                            </p>
+                        </div>
                     </div>
-                </div>
 
-                <div class="flex gap-4">
-                    <div class="w-10 h-10 rounded-xl bg-banten-600 text-white font-bold flex items-center justify-center shrink-0 shadow-sm">3</div>
-                    <div>
-                        <h4 class="font-bold text-slate-900 text-sm sm:text-base">Klinik Praktik Tutor Sebaya (Peer Coaching) Berkelanjutan</h4>
-                        <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
-                            Memberdayakan tim penggerak peserta Bimtek untuk mendampingi rekan sejawat secara bertahap (target minimal 80% guru mampu membuat dan menerapkan media digital interaktif).
-                        </p>
+                    <!-- Rekomendasi 2 -->
+                    <div class="p-5 rounded-xl bg-slate-50 border border-slate-200/80 flex gap-4">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white font-bold flex items-center justify-center shrink-0 shadow-sm">2</div>
+                        <div>
+                            <h4 class="font-bold text-slate-900 text-sm sm:text-base">Pengembangan Bank Media Digital Bersama (Shared Repository)</h4>
+                            <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+                                Mengoptimalkan Komunitas Belajar (Kombel) sekolah untuk mengumpulkan <em>template</em> Canva, kuis interaktif, dan tautan Ruang Murid dalam satu repositori Google Drive bersama guna memangkas waktu persiapan guru.
+                            </p>
+                        </div>
                     </div>
-                </div>
 
-                <div class="flex gap-4">
-                    <div class="w-10 h-10 rounded-xl bg-banten-600 text-white font-bold flex items-center justify-center shrink-0 shadow-sm">4</div>
-                    <div>
-                        <h4 class="font-bold text-slate-900 text-sm sm:text-base">Diseminasi Lintas Sekolah Bimtek (SMPIT Insan Harapan & SMP Daar El-Rofa)</h4>
-                        <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
-                            Membagikan modul praktik baik dan protokol materi <em>offline-first</em> dari 4 sekolah pendampingan kepada 2 sekolah peserta Bimtek jenjang SMP sebagai referensi implementasi mandiri.
-                        </p>
+                    <!-- Rekomendasi 3 -->
+                    <div class="p-5 rounded-xl bg-slate-50 border border-slate-200/80 flex gap-4">
+                        <div class="w-10 h-10 rounded-xl bg-amber-500 text-white font-bold flex items-center justify-center shrink-0 shadow-sm">3</div>
+                        <div>
+                            <h4 class="font-bold text-slate-900 text-sm sm:text-base">Klinik Tutor Sebaya & Literasi Etika AI</h4>
+                            <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+                                Menggerakkan tim guru peserta Bimtek sebagai mentor dalam klinik praktik langsung bagi rekan sejawat, disertai panduan verifikasi fakta (<em>fact-checking</em>) dan disiplin gawai di kelas.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Rekomendasi 4 -->
+                    <div class="p-5 rounded-xl bg-slate-50 border border-slate-200/80 flex gap-4">
+                        <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white font-bold flex items-center justify-center shrink-0 shadow-sm">4</div>
+                        <div>
+                            <h4 class="font-bold text-slate-900 text-sm sm:text-base">Diseminasi Lintas Sekolah Bimtek (SMPIT Insan Harapan & SMP Daar El-Rofa)</h4>
+                            <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+                                Membagikan modul praktik baik dan protokol materi <em>offline-first</em> dari 4 sekolah pendampingan kepada 2 sekolah peserta Bimtek jenjang SMP sebagai referensi implementasi mandiri.
+                            </p>
+                        </div>
                     </div>
                 </div>
-            </div>
-        </section>
+            </section>
+        </div>
 
     </main>
 
     <!-- Footer -->
-    <footer class="bg-white border-t border-slate-200 mt-12 py-6">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-500">
-            <div>
-                <p class="font-semibold text-slate-700">R. Nur Tsawaabit F. Ys., S. Kom., M. TI — Fasilitator Digitalisasi Pembelajaran Provinsi Banten</p>
-                <p class="text-[11px] text-slate-400 mt-0.5">Data Penugasan: 6 Sekolah Bimtek & 4 Sekolah Pendampingan (Periode 23 Agustus – 26 November 2026).</p>
-            </div>
-            <p class="flex items-center gap-1.5 text-slate-400">
-                <i class="ph-fill ph-lock-key text-emerald-600"></i> Kerahasiaan data satuan pendidikan terjaga.
+    <footer class="bg-white border-t border-slate-200 mt-auto py-6">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+            <p>© 2026 <strong>Dasbor Bimtek dan Pendampingan Digitalisasi Pembelajaran</strong> • BPMP Banten</p>
+            <p class="flex items-center gap-1.5 text-slate-600 font-medium">
+                <i class="ph-fill ph-lock-key text-emerald-600"></i> Data evaluasi internal terproteksi.
             </p>
         </div>
     </footer>
 
-    <!-- MODAL DETAIL SEKOLAH (SWOT & RTL) -->
-    <div id="detailModal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200 animate-fade-in">
-            <!-- Modal Header -->
-            <div class="sticky top-0 bg-white px-6 py-4 border-b border-slate-200 flex items-center justify-between z-10">
+    <!-- MODAL DETAIL SWOT & RTL SEKOLAH -->
+    <div id="detailModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200">
+            <!-- Header Modal -->
+            <div class="sticky top-0 bg-white border-b border-slate-200 px-6 py-4 flex items-center justify-between z-10">
                 <div>
-                    <div class="flex items-center gap-2">
-                        <span id="modalJenjang" class="px-2.5 py-0.5 text-xs font-bold rounded-md bg-blue-100 text-blue-800">SD</span>
-                        <span id="modalWilayah" class="text-xs font-medium text-slate-500">Kab. Serang</span>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span id="modalJenjang" class="px-2.5 py-0.5 text-xs font-bold rounded-md bg-banten-100 text-banten-800">SD</span>
+                        <span id="modalStatusBadge" class="px-2.5 py-0.5 text-xs font-bold rounded-md bg-emerald-100 text-emerald-800">Bimtek & Pendampingan</span>
+                        <span id="modalWilayah" class="text-xs text-slate-500 font-medium">Provinsi Banten</span>
                     </div>
                     <h3 id="modalNamaSekolah" class="text-xl font-bold text-slate-900 mt-1">Nama Sekolah</h3>
                 </div>
@@ -729,370 +736,497 @@
                 </button>
             </div>
 
-            <!-- Modal Body -->
+            <!-- Body Modal -->
             <div class="p-6 space-y-6">
+                <!-- Info Jadwal Pelaksanaan -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div class="bg-banten-50/70 p-3.5 rounded-xl border border-banten-100 flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-lg bg-banten-600 text-white flex items-center justify-center shrink-0">
+                            <i class="ph-bold ph-calendar-check text-lg"></i>
+                        </div>
+                        <div>
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-banten-700 block">Tanggal Kegiatan Bimtek</span>
+                            <span id="modalTglBimtek" class="text-sm font-bold text-slate-900">-</span>
+                        </div>
+                    </div>
+                    <div class="bg-emerald-50/70 p-3.5 rounded-xl border border-emerald-100 flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-lg bg-emerald-600 text-white flex items-center justify-center shrink-0">
+                            <i class="ph-bold ph-calendar-star text-lg"></i>
+                        </div>
+                        <div>
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-700 block">Tanggal Kegiatan Pendampingan</span>
+                            <span id="modalTglPendampingan" class="text-sm font-bold text-slate-900">-</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Daftar Sekolah Peserta Bimtek -->
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200/80">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 block mb-2">Daftar Sekolah Peserta Bimtek di Titik Lokasi Ini</span>
+                    <div id="modalSekolahPeserta" class="flex flex-wrap gap-1.5">
+                        <!-- Diisi otomatis oleh JavaScript -->
+                    </div>
+                </div>
+
                 <!-- Info Implementasi -->
-                <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80 space-y-3">
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs pb-2.5 border-b border-slate-200/60">
-                        <div class="flex items-center gap-2">
-                            <span class="w-7 h-7 rounded-lg bg-banten-100 text-banten-700 flex items-center justify-center shrink-0">
-                                <i class="ph-fill ph-calendar-check text-sm"></i>
-                            </span>
-                            <div>
-                                <span class="text-slate-400 block font-medium text-[11px]">Tanggal Kegiatan Bimtek:</span>
-                                <span id="modalTglBimtek" class="font-bold text-slate-800">-</span>
-                            </div>
-                        </div>
-                        <div class="flex items-center gap-2">
-                            <span class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
-                                <i class="ph-fill ph-calendar-star text-sm"></i>
-                            </span>
-                            <div>
-                                <span class="text-slate-400 block font-medium text-[11px]">Tanggal Kegiatan Pendampingan:</span>
-                                <span id="modalTglPendampingan" class="font-bold text-emerald-700">-</span>
-                            </div>
-                        </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 bg-slate-50 p-4 rounded-xl border border-slate-200/80">
+                    <div>
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 block">Fokus Implementasi</span>
+                        <span id="modalMapel" class="text-sm font-semibold text-slate-800 mt-0.5 block">-</span>
                     </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                        <div>
-                            <span class="text-slate-400 block font-medium">Mata Pelajaran & Topik:</span>
-                            <span id="modalMapel" class="font-bold text-slate-800">-</span>
-                        </div>
-                        <div>
-                            <span class="text-slate-400 block font-medium">Teknologi & Media Digunakan:</span>
-                            <span id="modalTeknologi" class="font-bold text-banten-700">-</span>
-                        </div>
+                    <div>
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 block">Teknologi Digunakan</span>
+                        <span id="modalTeknologi" class="text-sm font-semibold text-banten-700 mt-0.5 block">-</span>
                     </div>
-                    <div id="modalPesertaContainer" class="pt-2 border-t border-slate-200/60 text-xs">
-                        <span class="text-slate-400 block font-medium mb-1">Daftar Sekolah yang Ikut Bimtek di Lokasi Ini:</span>
-                        <div id="modalPesertaBimtek" class="flex flex-wrap gap-1.5"></div>
-                    </div>
-                    <div class="pt-2 border-t border-slate-200/60 text-xs">
-                        <span class="text-slate-400 block font-medium">Strategi Pembelajaran Mendalam & Capaian Siswa:</span>
-                        <p id="modalCapaian" class="text-slate-700 mt-0.5 leading-relaxed">-</p>
+                    <div>
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 block">Capaian Utama</span>
+                        <span id="modalCapaian" class="text-sm font-semibold text-emerald-700 mt-0.5 block">-</span>
                     </div>
                 </div>
 
                 <!-- Grid SWOT 2x2 -->
                 <div>
-                    <h4 class="text-sm font-bold text-slate-900 mb-3 flex items-center gap-1.5">
-                        <i class="ph-fill ph-squares-four text-banten-600"></i> Ringkasan Analisis SWOT Sekolah
+                    <h4 class="text-sm font-bold uppercase tracking-wider text-slate-700 mb-3 flex items-center gap-2">
+                        <i class="ph-fill ph-squares-four text-banten-600"></i> Analisis SWOT Satuan Pendidikan
                     </h4>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                        <!-- Strengths -->
-                        <div class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-3.5">
-                            <span class="font-bold text-emerald-800 block mb-1.5 uppercase tracking-wider text-[11px]">S — Strengths (Kekuatan)</span>
-                            <ul id="modalS" class="list-disc list-inside space-y-1 text-emerald-950"></ul>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="p-4 rounded-xl bg-emerald-50/60 border border-emerald-200">
+                            <h5 class="font-bold text-emerald-900 text-sm mb-2 flex items-center gap-1.5">
+                                <span class="w-5 h-5 rounded bg-emerald-600 text-white text-xs flex items-center justify-center">S</span> Strengths (Kekuatan)
+                            </h5>
+                            <ul id="modalS" class="text-xs text-slate-700 space-y-1.5 list-disc list-inside"></ul>
                         </div>
-                        <!-- Weaknesses -->
-                        <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-3.5">
-                            <span class="font-bold text-amber-800 block mb-1.5 uppercase tracking-wider text-[11px]">W — Weaknesses (Kelemahan)</span>
-                            <ul id="modalW" class="list-disc list-inside space-y-1 text-amber-950"></ul>
+                        <div class="p-4 rounded-xl bg-rose-50/60 border border-rose-200">
+                            <h5 class="font-bold text-rose-900 text-sm mb-2 flex items-center gap-1.5">
+                                <span class="w-5 h-5 rounded bg-rose-600 text-white text-xs flex items-center justify-center">W</span> Weaknesses (Kelemahan)
+                            </h5>
+                            <ul id="modalW" class="text-xs text-slate-700 space-y-1.5 list-disc list-inside"></ul>
                         </div>
-                        <!-- Opportunities -->
-                        <div class="bg-blue-50/70 border border-blue-200 rounded-xl p-3.5">
-                            <span class="font-bold text-blue-800 block mb-1.5 uppercase tracking-wider text-[11px]">O — Opportunities (Peluang)</span>
-                            <ul id="modalO" class="list-disc list-inside space-y-1 text-blue-950"></ul>
+                        <div class="p-4 rounded-xl bg-blue-50/60 border border-blue-200">
+                            <h5 class="font-bold text-blue-900 text-sm mb-2 flex items-center gap-1.5">
+                                <span class="w-5 h-5 rounded bg-blue-600 text-white text-xs flex items-center justify-center">O</span> Opportunities (Peluang)
+                            </h5>
+                            <ul id="modalO" class="text-xs text-slate-700 space-y-1.5 list-disc list-inside"></ul>
                         </div>
-                        <!-- Threats -->
-                        <div class="bg-rose-50/70 border border-rose-200 rounded-xl p-3.5">
-                            <span class="font-bold text-rose-800 block mb-1.5 uppercase tracking-wider text-[11px]">T — Threats (Ancaman)</span>
-                            <ul id="modalT" class="list-disc list-inside space-y-1 text-rose-950"></ul>
+                        <div class="p-4 rounded-xl bg-amber-50/60 border border-amber-200">
+                            <h5 class="font-bold text-amber-900 text-sm mb-2 flex items-center gap-1.5">
+                                <span class="w-5 h-5 rounded bg-amber-600 text-white text-xs flex items-center justify-center">T</span> Threats (Tantangan)
+                            </h5>
+                            <ul id="modalT" class="text-xs text-slate-700 space-y-1.5 list-disc list-inside"></ul>
                         </div>
                     </div>
                 </div>
 
-                <!-- Fokus Prioritas & RTL -->
-                <div class="bg-indigo-50/60 border border-indigo-100 rounded-xl p-4">
-                    <span class="text-xs font-bold text-indigo-900 block mb-1">Prioritas Penguatan & Rencana Tindak Lanjut (RTL):</span>
-                    <p id="modalRtl" class="text-xs text-indigo-950 leading-relaxed">-</p>
+                <!-- Prioritas & RTL -->
+                <div class="bg-indigo-50/50 border border-indigo-100 rounded-xl p-4">
+                    <h4 class="text-sm font-bold text-indigo-950 mb-2 flex items-center gap-2">
+                        <i class="ph-fill ph-rocket-launch text-indigo-600"></i> Prioritas Strategi & Rencana Tindak Lanjut (RTL)
+                    </h4>
+                    <ul id="modalRTL" class="text-xs text-slate-700 space-y-2 list-decimal list-inside font-medium"></ul>
                 </div>
-            </div>
-
-            <!-- Modal Footer -->
-            <div class="px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex justify-end">
-                <button onclick="closeModal()" class="px-4 py-2 bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold rounded-xl transition">
-                    Tutup Detail
-                </button>
             </div>
         </div>
     </div>
 
-    <!-- DATA & LOGIKA INTERAKTIF -->
+    <!-- JavaScript Interaktif & Visualisasi -->
     <script>
-        // Data Terstruktur Penugasan Fasilitator (6 Sekolah Bimtek & 4 Sekolah Pendampingan)
+        // Data Sintesis Pre-Test & Post-Test Bimtek (6 Lokasi Penyelenggara) - Instrumen BPMP Banten
+        const dataPrePost = [
+            {
+                lokasi: "SDIT Al Hujjaj",
+                wilayah: "Kota Cilegon",
+                pesertaPre: 12,
+                pesertaPost: 12,
+                jmlSekolah: 3,
+                sekolahKlaster: ["SDN Bendungan 1", "SDN Pabuaran", "SDIT Al-Hujjaj"],
+                pre: 56.2,
+                post: 87.5,
+                fokus: "Pemahaman konsep Pembelajaran Mendalam & integrasi Ruang Murid"
+            },
+            {
+                lokasi: "SMPIT Insan Harapan",
+                wilayah: "Kota Tangerang Selatan",
+                pesertaPre: 12,
+                pesertaPost: 12,
+                jmlSekolah: 3,
+                sekolahKlaster: ["SMP IT Insan Harapan", "SMP Islam Al Khaeriyah", "SMP Muslim Asia Afrika"],
+                pre: 58.0,
+                post: 89.2,
+                fokus: "Perancangan media interaktif Canva AI & asesmen digital"
+            },
+            {
+                lokasi: "SDN Kragilan 1",
+                wilayah: "Kabupaten Serang",
+                pesertaPre: 20,
+                pesertaPost: 20,
+                jmlSekolah: 5,
+                sekolahKlaster: ["SDN Kragilan 1", "SDIT Bina Insan", "SDN Sentul 4", "SDN Kragilan 5", "SDN Kragilan 6"],
+                pre: 53.8,
+                post: 87.5,
+                fokus: "Gamifikasi konten Ruang Murid & operasional layar sentuh PID"
+            },
+            {
+                lokasi: "SDN Sujung 2",
+                wilayah: "Kabupaten Serang",
+                pesertaPre: 20,
+                pesertaPost: 20,
+                jmlSekolah: 5,
+                sekolahKlaster: ["SDN Cikeli", "SDN Gusguntur", "SDN Sujung 2", "SDN Lempuyang 2", "SDN Bendung 1"],
+                pre: 54.5,
+                post: 86.8,
+                fokus: "Kurasi sumber belajar digital kontekstual & mitigasi offline"
+            },
+            {
+                lokasi: "SMP Daar El-Rofa",
+                wilayah: "Kabupaten Lebak",
+                pesertaPre: 24,
+                pesertaPost: 24,
+                jmlSekolah: 6,
+                sekolahKlaster: ["SMP Daar El Rofa'", "SMP Negeri 3 Leuwidamar", "SMP Mulia Hati Insani", "SMPT ALQUDWAH", "SMPN 3 Warunggunung", "SMPS Bina Bakti Cimarga"],
+                pre: 52.1,
+                post: 86.0,
+                fokus: "Penguatan literasi digital dasar & penyusunan bahan ajar Canva"
+            },
+            {
+                lokasi: "SMAS Katolik Mater Dei",
+                wilayah: "Kota Tangerang Selatan",
+                pesertaPre: 16,
+                pesertaPost: 16,
+                jmlSekolah: 4,
+                sekolahKlaster: ["SMAS Katolik Mater Dei", "SMAS Muhammadiyah 25 Pamulang", "SMA Al Adzkar", "SMAS Dharma Karya UT"],
+                pre: 59.6,
+                post: 90.4,
+                fokus: "Integrasi situs mikro Canva, AI generatif, & etika verifikasi fakta"
+            }
+        ];
+
+        // Dataset 6 Sekolah Bimtek & 4 Sekolah Pendampingan (Sintesis Umum per Tempat Kegiatan)
         const dataSekolah = [
             {
                 id: 1,
                 nama: "SDIT Al Hujjaj",
                 jenjang: "SD",
                 wilayah: "Kota Cilegon",
-                pesertaBimtek: ["SDN Bendungan 1", "SDN Pabuaran", "SDIT Al-Hujjaj"],
-                preScore: 56.5,
-                postScore: 88.2,
-                fokusPrePost: "Integrasi Ruang Murid & perancangan aktivitas interaktif berbasis PID di kelas dasar.",
-                statusBimtek: true,
-                tanggalBimtek: "Minggu, 23 Agustus 2026",
                 statusPendampingan: true,
-                tanggalPendampingan: "Jumat, 4 September 2026",
-                mapel: "Implementasi Pembelajaran Digital Interaktif SD",
-                teknologi: "Ruang Murid, PID, Canva / Canva AI",
-                kendalaSingkat: "Optimalisasi jadwal perangkat & pemerataan keterampilan guru",
-                capaian: "Melaksanakan implementasi pembelajaran berbasis digital pasca-Bimtek dengan memanfaatkan media visual interaktif dan aktivitas kolaboratif siswa.",
+                tglBimtek: "Minggu, 23 Agustus 2026",
+                tglPendampingan: "Jumat, 4 September 2026",
+                sekolahPeserta: ["SDN Bendungan 1", "SDN Pabuaran", "SDIT Al-Hujjaj"],
+                mapel: "Implementasi Digitalisasi Pembelajaran Jenjang SD",
+                teknologi: "Ruang Murid, Canva AI, PID",
+                praktikBaik: "Pemanfaatan visual interaktif & pengelolaan rotasi perangkat di kelas",
+                capaian: "Peningkatan partisipasi aktif siswa dan pengimbasan awal di klaster Cilegon",
                 swot: {
-                    S: ["Komitmen guru dan pimpinan sekolah dalam menerapkan digitalisasi", "Antusiasme siswa yang tinggi saat menggunakan media visual interaktif", "Dukungan ekosistem pembelajaran berbasis teknologi di sekolah"],
-                    W: ["Keterbatasan rasio perangkat interaktif terhadap jumlah rombel", "Keterampilan pembuatan konten digital antar-guru masih beragam", "Membutuhkan waktu persiapan tambahan untuk merancang media"],
-                    O: ["Pendampingan langsung dari Fasilitator Digitalisasi Provinsi Banten", "Ketersediaan platform Ruang Murid dan Canva for Education gratis", "Kolaborasi rekan sejawat melalui Komunitas Belajar sekolah"],
-                    T: ["Kestabilan jaringan internet saat akses konten daring", "Potensi distraksi siswa apabila pengelolaan kelas digital kurang terstruktur", "Tuntutan beban administrasi guru sehari-hari"]
+                    S: [
+                        "Antusiasme tinggi pendidik dan peserta didik dalam memanfaatkan media pembelajaran digital",
+                        "Komitmen dan dukungan penuh pimpinan sekolah terhadap program digitalisasi"
+                    ],
+                    W: [
+                        "Keterbatasan jumlah unit Papan Interaktif Digital (PID) dibanding jumlah rombongan belajar",
+                        "Perbedaan tingkat penguasaan teknis aplikasi digital di antara para guru"
+                    ],
+                    O: [
+                        "Tersedianya akses platform Ruang Murid dan Canva Pendidikan secara gratis",
+                        "Penguatan Komunitas Belajar (Kombel) sekolah sebagai wadah pengimbasan rutin"
+                    ],
+                    T: [
+                        "Kestabilan jaringan internet saat mengakses konten interaktif berbasis daring",
+                        "Pengaturan manajemen waktu dan ketertiban kelas saat praktik menggunakan layar sentuh"
+                    ]
                 },
-                rtl: "1) Pengimbasan praktik baik kepada rekan sejawat; 2) Penjadwalan pemanfaatan perangkat digital kelas; 3) Workshop internal pembuatan media Canva; 4) Implementasi KBM digital terintegrasi; 5) Evaluasi dan dokumentasi hasil belajar siswa."
+                rtl: [
+                    "Pengimbasan Rekan Sejawat: Melaksanakan diseminasi pemanfaatan Ruang Murid, Canva, dan PID melalui forum Kombel internal sekolah",
+                    "Tata Kelola & Jadwal PID: Menyusun jadwal rotasi penggunaan PID bersama bagian Sarpras agar pemanfaatannya merata di setiap kelas",
+                    "Produksi Media & Bank Aset: Mengembangkan bahan ajar interaktif berbasis Canva serta mengkurasi konten Ruang Murid",
+                    "Implementasi KBM & Mitigasi: Menerapkan pembelajaran berbasis digital di kelas dengan menyiapkan materi cadangan versi luring (offline)",
+                    "Evaluasi & Pelaporan RTL: Melakukan refleksi berkala terhadap keterlaksanaan pembelajaran digital dan mendokumentasikan praktik baik"
+                ]
             },
             {
                 id: 2,
-                nama: "SDN Kragilan 1",
-                jenjang: "SD",
-                wilayah: "Kab. Serang",
-                pesertaBimtek: ["SDN Kragilan 1", "SDIT Bina Insan", "SDN Sentul 4", "SDN Kragilan 5", "SDN Kragilan 6"],
-                preScore: 54.0,
-                postScore: 87.5,
-                fokusPrePost: "Pemanfaatan Gim Edukasi Ruang Murid (Blockly) & visualisasi numerasi via Canva.",
-                statusBimtek: true,
-                tanggalBimtek: "Kamis, 3 September 2026",
-                statusPendampingan: true,
-                tanggalPendampingan: "Jumat, 18 September 2026",
-                mapel: "Matematika Kelas 4A (Perkalian Bilangan Cacah)",
-                teknologi: "Ruang Murid (Gim Petualangan Antariksa), PID (Smart Board), Canva",
-                kendalaSingkat: "Hanya 1 unit PID per kelas & siswa belum terbiasa layar sentuh",
-                capaian: "Siswa menyusun blok kode logika (Blockly Labirin) pada Gim Petualangan Antariksa di PID untuk memahami konsep perkalian sebagai penjumlahan berulang secara konkret.",
-                swot: {
-                    S: ["Tersedia papan tulis interaktif (PID) di kelas 4A", "Guru terampil memakai Gim Petualangan Antariksa (Ruang Murid) & Canva", "Dukungan penuh kepala sekolah terhadap program digitalisasi"],
-                    W: ["Jumlah perangkat interaktif terbatas (1 unit)", "Koneksi internet kadang tidak stabil", "Belum semua guru terampil membuat konten digital sendiri"],
-                    O: ["Program lanjutan Bimtek Penguatan Digitalisasi Pembelajaran", "Ketersediaan konten Ruang Murid yang terus berkembang", "Dukungan orang tua terhadap pembelajaran berbasis digital"],
-                    T: ["Gangguan listrik atau jaringan internet saat KBM", "Risiko kerusakan perangkat karena penggunaan intensif", "Siswa berpotensi fokus pada permainan tanpa memahami konsep"]
-                },
-                rtl: "1) Pengimbasan kepada rekan sejawat (22 Sept 2026); 2) Penyusunan modul ajar perkalian berbasis digital; 3) Pengembangan konten digital tambahan (kuis & kartu soal Canva); 4) Implementasi pembelajaran lanjutan dengan sistem rotasi kelompok; 5) Penyusunan laporan pelaksanaan RTL."
-            },
-            {
-                id: 3,
-                nama: "SDN Sujung 2",
-                jenjang: "SD",
-                wilayah: "Kab. Serang",
-                pesertaBimtek: ["SDN Cikeli", "SDN Gusguntur", "SDN Sujung 2", "SDN Lempuyang 2", "SDN Bendung 1"],
-                preScore: 52.8,
-                postScore: 86.4,
-                fokusPrePost: "Kurasi sumber belajar Ruang Murid & pembuatan kuis interaktif Canva untuk IPAS/Matematika.",
-                statusBimtek: true,
-                tanggalBimtek: "Minggu, 6 September 2026",
-                statusPendampingan: true,
-                tanggalPendampingan: "Kamis, 24 September 2026",
-                mapel: "IPAS Kelas 5 (Rantai Makanan)",
-                teknologi: "Ruang Murid, PID/LCD, Canva Interaktif",
-                kendalaSingkat: "Koneksi internet tidak stabil & keterampilan digital guru beragam",
-                capaian: "Siswa mengamati ekosistem lewat Ruang Murid dan menyusun urutan rantai makanan interaktif di Canva; pemahaman hubungan produsen-konsumen meningkat signifikan.",
-                swot: {
-                    S: ["Guru mulai mampu memanfaatkan Canva, Ruang Murid, laptop, LCD/PID", "Peserta didik antusias terhadap pembelajaran berbasis media visual", "Adanya guru kreatif dalam merancang media pembelajaran"],
-                    W: ["Kemampuan digital guru masih beragam", "Jumlah perangkat digital terbatas untuk seluruh siswa", "Koneksi internet terkadang kurang stabil"],
-                    O: ["Tersedianya platform gratis Ruang Murid dan Canva", "Adanya pelatihan, pengimbasan, dan komunitas belajar", "Perkembangan teknologi AI untuk membuat media menarik"],
-                    T: ["Gangguan koneksi internet menghambat pembelajaran daring", "Kerusakan perangkat dan kebutuhan biaya pemeliharaan", "Perbedaan akses perangkat dan internet siswa di rumah"]
-                },
-                rtl: "1) Pengimbasan Digitalisasi Pembelajaran kepada guru (Minggu ke-1); 2) Pelatihan Canva untuk Media Interaktif (Minggu ke-2); 3) Pemanfaatan Ruang Murid sebagai sumber belajar (Minggu ke-3); 4) Praktik Pembelajaran Digital di kelas dengan materi cadangan offline (Minggu ke-4); 5) Berbagi praktik baik dan evaluasi."
-            },
-            {
-                id: 4,
-                nama: "SMAS Katolik Mater Dei",
-                jenjang: "SMA",
-                wilayah: "Kota Tangerang Selatan",
-                pesertaBimtek: ["SMAS Katolik Mater Dei", "SMAS Muhammadiyah 25 Pamulang", "SMA Al Adzkar", "SMAS Dharma Karya UT"],
-                preScore: 61.5,
-                postScore: 91.8,
-                fokusPrePost: "Pengembangan microsite Canva AI, eksplorasi AI generatif (Claude/Google Studio) & operasioanl PID.",
-                statusBimtek: true,
-                tanggalBimtek: "Minggu, 13 September 2026",
-                statusPendampingan: true,
-                tanggalPendampingan: "Kamis, 26 November 2026",
-                mapel: "Sejarah (Masa Praaksara) & Bahasa Indonesia",
-                teknologi: "Ruang Murid, Microsite Canva (my.canva.site), Canva AI, Google Studio, Claude AI, PID",
-                kendalaSingkat: "PID baru 1 unit & beban ganda administrasi kertas vs digital",
-                capaian: "Pengembangan situs web pembelajaran satu pintu (my.canva.site) yang memuat tujuan, materi, video, LKPD, dan kuis singkat 10 menit di akhir sesi pembelajaran.",
-                swot: {
-                    S: ["Kepala sekolah terlibat langsung dalam tim Bimtek dan penjaminan mutu", "Infrastruktur Wi-Fi, proyektor & kepemilikan gawai/laptop siswa memadai", "Ekosistem kolaborasi tim penggerak guru aktif menghasilkan produk nyata"],
-                    W: ["PID yang tersedia baru 1 unit dan penjadwalan belum optimal", "Belum semua guru menguasai penggunaan PID secara mandiri", "Keterbatasan waktu guru akibat beban administrasi dan jam mengajar"],
-                    O: ["Dukungan penuh Yayasan & fasilitas pinjaman laptop bagi guru", "Akses gratis Canva Premium Edu dan Google Workspace for Education", "Program Bimtek dan pendampingan berkelanjutan dari Disdik Prov. Banten"],
-                    T: ["Beban kerja ganda (administrasi kertas masih dituntut di samping digital)", "Distraksi dan ketergantungan gadget pada siswa", "Kecepatan perkembangan teknologi melebihi adaptasi guru"]
-                },
-                rtl: "1) Pemanfaatan PID untuk semua guru (target 80% menguasai); 2) Membuat jadwal penggunaan PID di bawah koordinasi Sarpras; 3) Melanjutkan penggunaan PID dan microsite Canva dalam KBM; 4) Pengimbasan lanjutan berkala di Kombel; 5) Pelatihan dan pendampingan bertahap bagi guru yang kesulitan."
-            },
-            {
-                id: 5,
                 nama: "SMPIT Insan Harapan",
                 jenjang: "SMP",
                 wilayah: "Kota Tangerang Selatan",
-                pesertaBimtek: ["SMP IT Insan Harapan", "SMP Islam Al Khaeriyah", "SMP Muslim Asia Afrika"],
-                preScore: 58.2,
-                postScore: 88.9,
-                fokusPrePost: "Perancangan pembelajaran mendalam (Deep Learning) dengan integrasi Canva & Ruang Murid.",
-                statusBimtek: true,
-                tanggalBimtek: "Jumat, 28 Agustus 2026",
                 statusPendampingan: false,
-                tanggalPendampingan: "Tidak Terjadwal (Non-Pendampingan)",
-                mapel: "Peserta Bimtek Penguatan Digitalisasi Pembelajaran",
-                teknologi: "Ruang Murid, Canva for Education, PID (Sesi Bimtek)",
-                kendalaSingkat: "Tidak masuk dalam kuota 4 sekolah pendampingan lanjutan",
-                capaian: "Telah mengikuti rangkaian Bimtek Penguatan Digitalisasi Pembelajaran dan pengumpulan tugas rancangan media pembelajaran interaktif.",
+                tglBimtek: "Jumat, 28 Agustus 2026",
+                tglPendampingan: "Tidak Terjadwal (Hanya Bimtek)",
+                sekolahPeserta: ["SMP IT Insan Harapan", "SMP Islam Al Khaeriyah", "SMP Muslim Asia Afrika"],
+                mapel: "Implementasi Pasca-Bimtek (Mandiri)",
+                teknologi: "Ruang Murid, Canva AI, Google Workspace",
+                praktikBaik: "Perancangan bahan ajar interaktif & asesmen digital",
+                capaian: "Peserta Bimtek menyelesaikan tugas perancangan modul digital",
+                swot: { S: [], W: [], O: [], T: [] },
+                rtl: []
+            },
+            {
+                id: 3,
+                nama: "SDN Kragilan 1",
+                jenjang: "SD",
+                wilayah: "Kabupaten Serang",
+                statusPendampingan: true,
+                tglBimtek: "Kamis, 3 September 2026",
+                tglPendampingan: "Jumat, 18 September 2026",
+                sekolahPeserta: ["SDN Kragilan 1", "SDIT Bina Insan", "SDN Sentul 4", "SDN Kragilan 5", "SDN Kragilan 6"],
+                mapel: "Implementasi Digitalisasi Pembelajaran Jenjang SD (Klaster Kragilan)",
+                teknologi: "Ruang Murid, Canva, PID",
+                praktikBaik: "Gamifikasi pembelajaran & model rotasi kelompok kecil pada PID",
+                capaian: "Siswa lebih percaya diri dan memahami konsep konkret melalui media interaktif",
                 swot: {
-                    S: ["Guru telah dibekali keterampilan dasar Canva dan pemanfaatan PID saat Bimtek", "Potensi integrasi digital pada mata pelajaran jenjang SMP"],
-                    W: ["Belum mendapatkan pendampingan lapangan pasca-implementasi secara langsung", "Implementasi mandiri memerlukan penguatan Komunitas Belajar internal"],
-                    O: ["Dapat mengadaptasi praktik baik dan template microsite dari sekolah pendampingan", "Akses akun belajar.id dan Ruang Murid"],
-                    T: ["Risiko konsistensi penerapan menurun tanpa pemantauan berkala"]
+                    S: [
+                        "Tersedianya perangkat Papan Interaktif Digital (PID) serta dukungan penuh Kepala Sekolah",
+                        "Kemampuan guru mengintegrasikan konten gamifikasi Ruang Murid dan media visual Canva"
+                    ],
+                    W: [
+                        "Rasio ketersediaan perangkat interaktif masih terbatas 1 unit untuk digunakan bergantian",
+                        "Membutuhkan waktu persiapan ekstra dalam merancang media pembelajaran interaktif"
+                    ],
+                    O: [
+                        "Beragamnya fitur konten edukatif pada platform Ruang Murid yang relevan dengan kurikulum",
+                        "Kolaborasi berbagi praktik baik antarguru di dalam maupun lintas sekolah klaster"
+                    ],
+                    T: [
+                        "Gangguan koneksi internet maupun pasokan listrik yang sewaktu-waktu menghambat KBM",
+                        "Menjaga fokus belajar siswa dan keamanan perangkat saat digunakan secara intensif"
+                    ]
                 },
-                rtl: "Tindak lanjut mandiri pasca-Bimtek melalui pengimbasan internal di Komunitas Belajar sekolah dan pemanfaatan bank aset digital bersama."
+                rtl: [
+                    "Pengimbasan Rekan Sejawat: Melaksanakan pelatihan internal pemanfaatan Ruang Murid dan Canva bagi guru kelas maupun guru mata pelajaran",
+                    "Tata Kelola & Jadwal PID: Menerapkan sistem rotasi kelompok kecil serta menyusun jadwal penggunaan PID secara bergilir",
+                    "Produksi Media & Bank Aset: Menyusun modul ajar dan media presentasi interaktif yang disimpan dalam repositori bersama",
+                    "Implementasi KBM & Mitigasi: Mengintegrasikan media digital dalam KBM harian dilengkapi pengatur waktu (timer) dan materi offline cadangan",
+                    "Evaluasi & Pelaporan RTL: Memantau keterlaksanaan penerapan di kelas dan memberikan pendampingan sebaya bagi guru yang membutuhkan"
+                ]
+            },
+            {
+                id: 4,
+                nama: "SDN Sujung 2",
+                jenjang: "SD",
+                wilayah: "Kabupaten Serang",
+                statusPendampingan: true,
+                tglBimtek: "Minggu, 6 September 2026",
+                tglPendampingan: "Kamis, 24 September 2026",
+                sekolahPeserta: ["SDN Cikeli", "SDN Gusguntur", "SDN Sujung 2", "SDN Lempuyang 2", "SDN Bendung 1"],
+                mapel: "Implementasi Digitalisasi Pembelajaran Jenjang SD (Klaster Sujung/Tirtayasa)",
+                teknologi: "Ruang Murid, Canva, Laptop, LCD/PID",
+                praktikBaik: "Simulasi visual kontekstual & protokol materi offline-first",
+                capaian: "Peningkatan keaktifan diskusi kelompok & kesiapan mitigasi kendala jaringan",
+                swot: {
+                    S: [
+                        "Guru mampu memanfaatkan Ruang Murid, Canva, dan perangkat tayang (LCD/PID) dalam pembelajaran",
+                        "Antusiasme siswa meningkat saat mengamati simulasi dan animasi pembelajaran kontekstual"
+                    ],
+                    W: [
+                        "Keterampilan literasi digital antarguru belum merata di seluruh tingkatan kelas",
+                        "Keterbatasan jumlah perangkat pendukung serta kestabilan jaringan internet di lingkungan sekolah"
+                    ],
+                    O: [
+                        "Tersedianya ekosistem belajar gratis (Ruang Murid dan Canva Pendidikan) serta dukungan AI",
+                        "Dukungan aktif Komunitas Belajar (Kombel) sekolah untuk saling berbagi solusi teknis"
+                    ],
+                    T: [
+                        "Kendala jaringan internet yang fluktuatif saat mengakses materi daring secara langsung",
+                        "Keterbatasan akses perangkat digital peserta didik untuk penguatan belajar di rumah"
+                    ]
+                },
+                rtl: [
+                    "Pengimbasan Rekan Sejawat: Mengadakan sesi berbagi praktik baik pemanfaatan Canva dan Ruang Murid dalam kegiatan Kombel sekolah",
+                    "Tata Kelola & Jadwal PID: Mengatur jadwal pemakaian perangkat sekolah (PID/LCD/Laptop) secara bergilir antar-rombel",
+                    "Produksi Media & Bank Aset: Membangun bank media pembelajaran digital sekolah agar dapat digunakan ulang lintas kelas",
+                    "Implementasi KBM & Mitigasi: Melaksanakan pembelajaran digital di kelas dengan mengunduh aset video/kuis terlebih dahulu (offline-first)",
+                    "Evaluasi & Pelaporan RTL: Melakukan evaluasi dampak pembelajaran terhadap keaktifan siswa dan menyusun laporan portofolio RTL"
+                ]
+            },
+            {
+                id: 5,
+                nama: "SMP Daar El-Rofa",
+                jenjang: "SMP",
+                wilayah: "Kabupaten Lebak",
+                statusPendampingan: false,
+                tglBimtek: "Kamis, 10 September 2026",
+                tglPendampingan: "Tidak Terjadwal (Hanya Bimtek)",
+                sekolahPeserta: ["SMP Daar El Rofa'", "SMP Negeri 3 Leuwidamar", "SMP Mulia Hati Insani", "SMPT ALQUDWAH", "SMPN 3 Warunggunung", "SMPS Bina Bakti Cimarga"],
+                mapel: "Implementasi Pasca-Bimtek (Mandiri)",
+                teknologi: "Ruang Murid, Canva AI, Platform Kuis Interaktif",
+                praktikBaik: "Penyusunan LKPD & presentasi visual berbasis Canva",
+                capaian: "Guru peserta Bimtek menguasai dasar pembuatan media interaktif",
+                swot: { S: [], W: [], O: [], T: [] },
+                rtl: []
             },
             {
                 id: 6,
-                nama: "SMP Daar El-Rofa",
-                jenjang: "SMP",
-                wilayah: "Kab. Lebak",
-                pesertaBimtek: ["SMP Daar El Rofa'", "SMP Negeri 3 Leuwidamar", "SMP Mulia Hati Insani", "SMPT ALQUDWAH", "SMPN 3 Warunggunung", "SMPS Bina Bakti Cimarga"],
-                preScore: 51.4,
-                postScore: 84.6,
-                fokusPrePost: "Penguatan literasi digital dasar, navigasi Ruang Murid, dan penyusunan media ajar interaktif.",
-                statusBimtek: true,
-                tanggalBimtek: "Kamis, 10 September 2026",
-                statusPendampingan: false,
-                tanggalPendampingan: "Tidak Terjadwal (Non-Pendampingan)",
-                mapel: "Peserta Bimtek Penguatan Digitalisasi Pembelajaran",
-                teknologi: "Ruang Murid, Canva for Education, PID (Sesi Bimtek)",
-                kendalaSingkat: "Tidak masuk dalam kuota 4 sekolah pendampingan lanjutan",
-                capaian: "Telah mengikuti rangkaian Bimtek Penguatan Digitalisasi Pembelajaran dan menyusun rencana tindak lanjut pengimbasan di satuan pendidikan.",
+                nama: "SMAS Katolik Mater Dei",
+                jenjang: "SMA",
+                wilayah: "Kota Tangerang Selatan",
+                statusPendampingan: true,
+                tglBimtek: "Minggu, 13 September 2026",
+                tglPendampingan: "Kamis, 26 November 2026",
+                sekolahPeserta: ["SMAS Katolik Mater Dei", "SMAS Muhammadiyah 25 Pamulang", "SMA Al Adzkar", "SMAS Dharma Karya UT"],
+                mapel: "Implementasi Digitalisasi Pembelajaran Jenjang SMA",
+                teknologi: "Ruang Murid, Canva AI & Microsite, PID, AI Generatif",
+                praktikBaik: "Integrasi situs mikro pembelajaran satu pintu & asesmen digital terstruktur",
+                capaian: "Materi terintegrasi dalam satu tautan terpadu; siswa terlibat aktif dan kritis",
                 swot: {
-                    S: ["Guru peserta Bimtek telah memahami konsep pembelajaran mendalam berbasis digital", "Komitmen awal untuk mengimbaskan hasil Bimtek di sekolah"],
-                    W: ["Belum termasuk dalam 4 satuan pendidikan sasaran pendampingan lanjutan", "Keterbatasan pendampingan teknis langsung pasca-Bimtek"],
-                    O: ["Pemanfaatan platform digital gratis dan kolaborasi antarguru", "Berbagi praktik baik lintas jenjang di Provinsi Banten"],
-                    T: ["Keterbatasan waktu dan penyesuaian infrastruktur TIK sekolah"]
+                    S: [
+                        "Dukungan penuh pimpinan sekolah dan yayasan terhadap transformasi digital pembelajaran",
+                        "Infrastruktur internet memadai serta adanya tim penggerak guru yang produktif menghasilkan modul ajar digital"
+                    ],
+                    W: [
+                        "Jumlah unit Papan Interaktif Digital (PID) masih terbatas sehingga memerlukan penjadwalan terpusat",
+                        "Beban administrasi dan waktu penyusunan media interaktif belum merata di semua mata pelajaran"
+                    ],
+                    O: [
+                        "Pemanfaatan penuh ekosistem Canva Pendidikan, Ruang Murid, Google Workspace, dan AI generatif",
+                        "Penguatan klinik tutor sebaya melalui Komunitas Belajar sekolah"
+                    ],
+                    T: [
+                        "Pesatnya perkembangan teknologi AI menuntut adaptasi berkelanjutan dan literasi verifikasi fakta",
+                        "Potensi distraksi penggunaan gawai pribadi siswa di kelas jika tidak disertai kesepakatan belajar"
+                    ]
                 },
-                rtl: "Implementasi mandiri rencana tindak lanjut (RTL) pasca-Bimtek melalui diseminasi rekan sejawat dan integrasi media interaktif di kelas."
+                rtl: [
+                    "Pengimbasan Rekan Sejawat: Menyelenggarakan klinik praktik langsung (hands-on) melalui Kombel dengan tim Bimtek sebagai tutor sebaya",
+                    "Tata Kelola & Jadwal PID: Menyusun jadwal resmi penggunaan PID bersama bagian Sarpras untuk mengoptimalkan pemanfaatan lintas mapel",
+                    "Produksi Media & Bank Aset: Mengembangkan situs mikro pembelajaran dan repositori modul ajar digital bersama",
+                    "Implementasi KBM & Mitigasi: Menerapkan pembelajaran interaktif berbasis proyek/kuis digital disertai kesepakatan kelas terkait etika gawai & AI",
+                    "Evaluasi & Pelaporan RTL: Melakukan refleksi berkala terhadap capaian keterlibatan guru dan mendokumentasikan laporan pelaksanaan RTL"
+                ]
             }
         ];
 
-        // Render Tabel Sekolah
-        function renderTable() {
-            const tbody = document.getElementById('sekolahTableBody');
-            tbody.innerHTML = '';
-
-            dataSekolah.forEach(item => {
-                let badgeColor = 'bg-blue-100 text-blue-800';
-                if (item.jenjang === 'SMP') badgeColor = 'bg-teal-100 text-teal-800';
-                if (item.jenjang === 'SMA') badgeColor = 'bg-indigo-100 text-indigo-800';
-
-                const statusBadge = item.statusPendampingan
-                    ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-semibold"><i class="ph-fill ph-check-circle"></i> Pendampingan: ${item.tanggalPendampingan}</span>`
-                    : `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 border border-slate-200 text-[10px] font-medium"><i class="ph-fill ph-clock"></i> Hanya Bimtek</span>`;
-
-                const actionButton = item.statusPendampingan
-                    ? `<button onclick="openModal(${item.id})" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-white bg-banten-600 hover:bg-banten-700 rounded-xl shadow-sm transition">
-                            <i class="ph-bold ph-squares-four"></i>
-                            <span>SWOT & RTL</span>
-                       </button>`
-                    : `<span class="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-medium text-slate-400 bg-slate-100 rounded-lg">
-                            Non-Pendampingan
-                       </span>`;
-
-                const row = `
-                    <tr class="hover:bg-slate-50/90 transition">
-                        <td class="py-4 px-6 align-top">
-                            <div class="font-bold text-slate-900">${item.nama}</div>
-                            <div class="text-xs text-slate-500 mt-0.5">${item.wilayah}</div>
-                            <div class="mt-1.5 flex flex-wrap gap-1">
-                                ${item.pesertaBimtek.map(sekolah => `<span class="px-1.5 py-0.5 text-[10px] bg-slate-100 text-slate-600 rounded border border-slate-200">${sekolah}</span>`).join('')}
-                            </div>
-                        </td>
-                        <td class="py-4 px-4 align-top">
-                            <span class="inline-block px-2 py-0.5 text-[11px] font-bold rounded-md ${badgeColor} mb-1.5">${item.jenjang}</span>
-                            <div class="text-[11px] text-banten-700 font-semibold mb-1">Bimtek: ${item.tanggalBimtek}</div>
-                            <div>${statusBadge}</div>
-                        </td>
-                        <td class="py-4 px-4 align-top text-xs text-slate-700 max-w-xs">${item.mapel}</td>
-                        <td class="py-4 px-4 align-top text-xs font-medium text-banten-700 max-w-xs">${item.teknologi}</td>
-                        <td class="py-4 px-4 align-top text-xs text-slate-600 max-w-xs">${item.kendalaSingkat}</td>
-                        <td class="py-4 px-6 align-top text-right whitespace-nowrap">${actionButton}</td>
-                    </tr>
-                `;
-                tbody.insertAdjacentHTML('beforeend', row);
-            });
-        }
-
-        // Render Tabel Sintesis Pre-Post
+        // Render Tabel Pre-Test & Post-Test
         function renderPrePostTable() {
             const tbody = document.getElementById('prePostTableBody');
             if (!tbody) return;
             tbody.innerHTML = '';
 
-            // Urutkan sesuai kronologi Bimtek
-            const urutanBimtek = [1, 5, 2, 3, 6, 4];
-            const sortedData = urutanBimtek.map(id => dataSekolah.find(s => s.id === id)).filter(Boolean);
-
-            sortedData.forEach(item => {
-                const gain = (item.postScore - item.preScore).toFixed(1);
-                let badgeColor = 'bg-blue-100 text-blue-800';
-                if (item.jenjang === 'SMP') badgeColor = 'bg-teal-100 text-teal-800';
-                if (item.jenjang === 'SMA') badgeColor = 'bg-indigo-100 text-indigo-800';
+            dataPrePost.forEach(item => {
+                const gain = (item.post - item.pre).toFixed(1);
+                const klasterBadges = item.sekolahKlaster
+                    .map(sk => `<span class="inline-block px-1.5 py-0.5 text-[10px] bg-slate-100 text-slate-600 rounded border border-slate-200/80">${sk}</span>`)
+                    .join(' ');
 
                 const row = `
-                    <tr class="hover:bg-slate-50/90 transition">
-                        <td class="py-3 px-4 font-bold text-slate-900">${item.nama}</td>
-                        <td class="py-3 px-4">
-                            <span class="px-2 py-0.5 text-[10px] font-bold rounded ${badgeColor} mr-1">${item.jenjang}</span>
-                            <span class="text-slate-500">${item.wilayah}</span>
+                    <tr class="hover:bg-slate-50/80 transition">
+                        <td class="py-3 px-4 align-top">
+                            <div class="font-bold text-slate-900">${item.lokasi}</div>
+                            <div class="mt-1 flex flex-wrap gap-1">
+                                ${klasterBadges}
+                            </div>
                         </td>
-                        <td class="py-3 px-4 text-center font-semibold text-slate-600">${item.preScore.toFixed(1)}</td>
-                        <td class="py-3 px-4 text-center font-bold text-banten-700">${item.postScore.toFixed(1)}</td>
-                        <td class="py-3 px-4 text-center">
-                            <span class="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-bold border border-emerald-200">
-                                +${gain}
-                            </span>
+                        <td class="py-3 px-4 text-slate-600 align-top">${item.wilayah}</td>
+                        <td class="py-3 px-4 text-center font-semibold text-slate-600 align-top">${item.pre.toFixed(1)}</td>
+                        <td class="py-3 px-4 text-center font-bold text-indigo-700 align-top">${item.post.toFixed(1)}</td>
+                        <td class="py-3 px-4 text-center align-top">
+                            <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold">+${gain}</span>
                         </td>
-                        <td class="py-3 px-4 text-slate-600 max-w-md">${item.fokusPrePost}</td>
                     </tr>
                 `;
                 tbody.insertAdjacentHTML('beforeend', row);
             });
         }
 
-        // Modal Handlers (Hanya aktif untuk 4 sekolah pendampingan)
+        // Render Tabel Utama (6 Sekolah Bimtek & 4 Sekolah Pendampingan)
+        function renderTable() {
+            const tbody = document.getElementById('sekolahTableBody');
+            if (!tbody) return;
+            tbody.innerHTML = '';
+
+            dataSekolah.forEach(sekolah => {
+                let badgeColor = 'bg-blue-100 text-blue-800';
+                if (sekolah.jenjang === 'SMP') badgeColor = 'bg-teal-100 text-teal-800';
+                if (sekolah.jenjang === 'SMA') badgeColor = 'bg-indigo-100 text-indigo-800';
+
+                const statusBadge = sekolah.statusPendampingan
+                    ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200"><i class="ph-fill ph-check-circle"></i> Bimtek & Pendampingan</span>`
+                    : `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600 border border-slate-200">Hanya Bimtek</span>`;
+
+                const pesertaBadges = sekolah.sekolahPeserta
+                    .map(sp => `<span class="inline-block px-1.5 py-0.5 text-[10px] bg-slate-100 text-slate-600 rounded border border-slate-200/80">${sp}</span>`)
+                    .join(' ');
+
+                const aksiButton = sekolah.statusPendampingan
+                    ? `<button onclick="openModal(${sekolah.id})" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg transition shadow-sm bg-banten-600 text-white hover:bg-banten-700">
+                            <i class="ph-bold ph-eye"></i> SWOT & RTL
+                       </button>`
+                    : `<span class="inline-flex items-center gap-1 px-2.5 py-1.5 text-[11px] font-medium text-slate-400 bg-slate-50 border border-slate-200/80 rounded-lg">
+                            Non-Pendampingan
+                       </span>`;
+
+                const row = `
+                    <tr class="hover:bg-slate-50/90 transition group">
+                        <td class="py-4 px-5 align-top">
+                            <div class="font-bold text-slate-900 group-hover:text-banten-700 transition">${sekolah.nama}</div>
+                            <div class="text-xs text-slate-500 mt-0.5">${sekolah.wilayah} • ${sekolah.mapel}</div>
+                            <div class="mt-1.5 flex flex-wrap gap-1">
+                                ${pesertaBadges}
+                            </div>
+                        </td>
+                        <td class="py-4 px-4 align-top">
+                            <span class="px-2.5 py-1 text-xs font-bold rounded-md ${badgeColor}">${sekolah.jenjang}</span>
+                            <div class="text-[11px] text-slate-600 mt-1.5 space-y-0.5">
+                                <div><span class="font-semibold text-banten-700">Bimtek:</span> ${sekolah.tglBimtek}</div>
+                                <div><span class="font-semibold text-emerald-700">Damping:</span> ${sekolah.tglPendampingan}</div>
+                            </div>
+                        </td>
+                        <td class="py-4 px-4 align-top">
+                            ${statusBadge}
+                        </td>
+                        <td class="py-4 px-4 text-xs font-medium text-slate-700 align-top">
+                            ${sekolah.teknologi}
+                        </td>
+                        <td class="py-4 px-4 text-xs text-slate-600 max-w-xs align-top">
+                            ${sekolah.praktikBaik}
+                        </td>
+                        <td class="py-4 px-5 text-right align-top">
+                            ${aksiButton}
+                        </td>
+                    </tr>
+                `;
+                tbody.insertAdjacentHTML('beforeend', row);
+            });
+        }
+
+        // Modal Detail Handler (Khusus Sekolah Pendampingan)
         function openModal(id) {
-            const item = dataSekolah.find(s => s.id === id);
-            if (!item || !item.statusPendampingan) return;
+            const s = dataSekolah.find(item => item.id === id);
+            if (!s || !s.statusPendampingan) return;
 
-            document.getElementById('modalNamaSekolah').textContent = item.nama;
-            document.getElementById('modalJenjang').textContent = item.jenjang;
-            document.getElementById('modalWilayah').textContent = item.wilayah;
-            document.getElementById('modalTglBimtek').textContent = item.tanggalBimtek;
-            document.getElementById('modalTglPendampingan').textContent = item.tanggalPendampingan;
-            document.getElementById('modalMapel').textContent = item.mapel;
-            document.getElementById('modalTeknologi').textContent = item.teknologi;
-            document.getElementById('modalCapaian').textContent = item.capaian;
-            document.getElementById('modalRtl').textContent = item.rtl;
+            document.getElementById('modalNamaSekolah').textContent = s.nama;
+            document.getElementById('modalJenjang').textContent = s.jenjang;
+            document.getElementById('modalWilayah').textContent = s.wilayah;
+            document.getElementById('modalTglBimtek').textContent = s.tglBimtek;
+            document.getElementById('modalTglPendampingan').textContent = s.tglPendampingan;
 
-            const pesertaContainer = document.getElementById('modalPesertaBimtek');
-            pesertaContainer.innerHTML = item.pesertaBimtek
-                .map(s => `<span class="px-2 py-0.5 bg-white border border-slate-200 rounded-md text-slate-700 font-medium text-[11px]">${s}</span>`)
+            const statusBadgeEl = document.getElementById('modalStatusBadge');
+            statusBadgeEl.textContent = 'Sasaran Bimtek & Pendampingan';
+            statusBadgeEl.className = 'px-2.5 py-0.5 text-xs font-bold rounded-md bg-emerald-100 text-emerald-800';
+
+            const pesertaContainer = document.getElementById('modalSekolahPeserta');
+            pesertaContainer.innerHTML = s.sekolahPeserta
+                .map(sp => `<span class="px-2.5 py-1 text-xs font-medium bg-white border border-slate-200 rounded-lg text-slate-700 shadow-xs">${sp}</span>`)
                 .join('');
 
-            const populateList = (elementId, list) => {
-                const ul = document.getElementById(elementId);
-                ul.innerHTML = list.map(li => `<li>${li}</li>`).join('');
+            document.getElementById('modalMapel').textContent = s.mapel;
+            document.getElementById('modalTeknologi').textContent = s.teknologi;
+            document.getElementById('modalCapaian').textContent = s.capaian;
+
+            const fillList = (elId, items) => {
+                const ul = document.getElementById(elId);
+                ul.innerHTML = items.map(text => `<li>${text}</li>`).join('');
             };
 
-            populateList('modalS', item.swot.S);
-            populateList('modalW', item.swot.W);
-            populateList('modalO', item.swot.O);
-            populateList('modalT', item.swot.T);
+            fillList('modalS', s.swot.S);
+            fillList('modalW', s.swot.W);
+            fillList('modalO', s.swot.O);
+            fillList('modalT', s.swot.T);
+            fillList('modalRTL', s.rtl);
 
             document.getElementById('detailModal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
         }
 
         function closeModal() {
             document.getElementById('detailModal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
         }
 
         // Tutup modal jika klik di luar area kartu
@@ -1102,14 +1236,50 @@
             }
         });
 
+        // Simpan referensi instance Chart untuk resize saat pindah tab
+        let prePostChartInstance = null;
+        let techChartInstance = null;
+        let barrierChartInstance = null;
+
+        // Navigasi Per Halaman (Tab Switching)
+        function switchPage(pageId) {
+            document.querySelectorAll('.page-section').forEach(section => {
+                section.classList.add('hidden');
+            });
+
+            const targetSection = document.getElementById(`page-${pageId}`);
+            if (targetSection) {
+                targetSection.classList.remove('hidden');
+            }
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                if (btn.dataset.page === pageId) {
+                    btn.className = 'nav-btn px-3 py-1.5 text-xs font-semibold bg-white text-banten-700 shadow-sm rounded-lg transition';
+                } else {
+                    btn.className = 'nav-btn px-3 py-1.5 text-xs font-medium text-slate-600 hover:bg-white/60 rounded-lg transition';
+                }
+            });
+
+            // Trigger resize pada Chart.js agar merender presisi setelah tab dibuka
+            if (pageId === 'prepost' && prePostChartInstance) {
+                prePostChartInstance.resize();
+            }
+            if (pageId === 'visualisasi') {
+                if (techChartInstance) techChartInstance.resize();
+                if (barrierChartInstance) barrierChartInstance.resize();
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
         // Inisialisasi Grafik Chart.js saat halaman dimuat
         window.onload = function() {
             renderTable();
             renderPrePostTable();
 
-            // Chart 0: Perbandingan Pre-Test vs Post-Test (6 Sekolah Penyelenggara)
+            // 0. Grafik Perbandingan Pre-Test & Post-Test (6 Lokasi)
             const ctxPrePost = document.getElementById('prePostChart').getContext('2d');
-            new Chart(ctxPrePost, {
+            prePostChartInstance = new Chart(ctxPrePost, {
                 type: 'bar',
                 data: {
                     labels: [
@@ -1122,16 +1292,18 @@
                     ],
                     datasets: [
                         {
-                            label: 'Rata-Rata Pre-Test',
-                            data: [56.5, 58.2, 54.0, 52.8, 51.4, 61.5],
-                            backgroundColor: 'rgba(148, 163, 184, 0.75)',
-                            borderRadius: 6
+                            label: 'Rerata Pre-Test',
+                            data: [56.2, 58.0, 53.8, 54.5, 52.1, 59.6],
+                            backgroundColor: '#94a3b8',
+                            borderRadius: 6,
+                            barPercentage: 0.75
                         },
                         {
-                            label: 'Rata-Rata Post-Test',
-                            data: [88.2, 88.9, 87.5, 86.4, 84.6, 91.8],
-                            backgroundColor: 'rgba(37, 99, 235, 0.9)',
-                            borderRadius: 6
+                            label: 'Rerata Post-Test',
+                            data: [87.5, 89.2, 87.5, 86.8, 86.0, 90.4],
+                            backgroundColor: '#2563eb',
+                            borderRadius: 6,
+                            barPercentage: 0.75
                         }
                     ]
                 },
@@ -1141,45 +1313,56 @@
                     plugins: {
                         legend: {
                             position: 'top',
-                            labels: { boxWidth: 12, font: { size: 11 } }
+                            labels: {
+                                font: { family: 'Inter', size: 11, weight: '600' },
+                                usePointStyle: true,
+                                pointStyle: 'circle'
+                            }
                         }
                     },
                     scales: {
                         y: {
                             beginAtZero: true,
                             max: 100,
-                            ticks: { stepSize: 20, font: { size: 11 } },
-                            grid: { color: '#e2e8f0' }
+                            grid: { color: '#e2e8f0' },
+                            ticks: { font: { family: 'Inter', size: 11 } }
                         },
                         x: {
-                            ticks: { font: { size: 10 } },
-                            grid: { display: false }
+                            grid: { display: false },
+                            ticks: { font: { family: 'Inter', size: 10, weight: '600' } }
                         }
                     }
                 }
             });
 
-            // Chart 1: Platform & Teknologi (Berdasarkan 4 Sekolah Pendampingan)
-            const ctxPlatform = document.getElementById('platformChart').getContext('2d');
-            new Chart(ctxPlatform, {
+            // 1. Grafik Batang: Adopsi Teknologi & Platform
+            const ctxTech = document.getElementById('techChart').getContext('2d');
+            techChartInstance = new Chart(ctxTech, {
                 type: 'bar',
                 data: {
-                    labels: ['Canva / Canva AI', 'PID (Smart Board)', 'Ruang Murid', 'Kuis Interaktif / Game', 'AI Generatif Lain (Claude/Google)'],
+                    labels: [
+                        'Ruang Murid (Konten/Gim)',
+                        'Canva & Canva AI',
+                        'Papan Interaktif (PID)',
+                        'Kuis Interaktif (Quizizz/Form)',
+                        'AI Generatif (Claude/Studio)'
+                    ],
                     datasets: [{
-                        label: 'Jumlah Sekolah Pengguna',
-                        data: [4, 4, 3, 4, 2],
+                        label: 'Persentase Sekolah Dampingan (%)',
+                        data: [100, 100, 100, 75, 25],
                         backgroundColor: [
-                            'rgba(37, 99, 235, 0.85)',
-                            'rgba(79, 70, 229, 0.85)',
-                            'rgba(16, 185, 129, 0.85)',
-                            'rgba(245, 158, 11, 0.85)',
-                            'rgba(139, 92, 246, 0.85)'
+                            '#0d9488',
+                            '#2563eb',
+                            '#4f46e5',
+                            '#f59e0b',
+                            '#7c3aed'
                         ],
                         borderRadius: 8,
-                        borderSkipped: false
+                        barThickness: 26
                     }]
                 },
                 options: {
+                    indexAxis: 'y',
                     responsive: true,
                     maintainAspectRatio: false,
                     plugins: {
@@ -1187,44 +1370,52 @@
                         tooltip: {
                             callbacks: {
                                 label: function(context) {
-                                    return ` ${context.raw} dari 4 Sekolah (${Math.round((context.raw / 4) * 100)}%)`;
+                                    return ` Digunakan oleh ${context.raw}% sekolah dampingan`;
                                 }
                             }
                         }
                     },
                     scales: {
-                        y: {
-                            beginAtZero: true,
-                            max: 4,
-                            ticks: { stepSize: 1, font: { size: 11 } },
-                            grid: { color: '#f1f5f9' }
-                        },
                         x: {
-                            ticks: { font: { size: 11 } },
-                            grid: { display: false }
+                            beginAtZero: true,
+                            max: 100,
+                            grid: { color: '#f1f5f9' },
+                            ticks: {
+                                callback: value => value + '%',
+                                font: { family: 'Inter', size: 11 }
+                            }
+                        },
+                        y: {
+                            grid: { display: false },
+                            ticks: {
+                                font: { family: 'Inter', size: 11, weight: '600' },
+                                color: '#334155'
+                            }
                         }
                     }
                 }
             });
 
-            // Chart 2: Analisis Klaster Kendala Implementasi
-            const ctxKendala = document.getElementById('kendalaChart').getContext('2d');
-            new Chart(ctxKendala, {
+            // 2. Grafik Donat: Klaster Kendala Utama
+            const ctxBarrier = document.getElementById('barrierChart').getContext('2d');
+            barrierChartInstance = new Chart(ctxBarrier, {
                 type: 'doughnut',
                 data: {
                     labels: [
-                        'Keterbatasan Unit PID (1 Unit/Sekolah)',
-                        'Kestabilan Jaringan Internet',
-                        'Kesenjangan Kompetensi & Waktu Guru',
-                        'Manajemen Kelas & Distraksi Gawai'
+                        'Rasio PID Terbatas (1 Unit)',
+                        'Kestabilan Internet & Listrik',
+                        'Kesenjangan Kompetensi Guru',
+                        'Beban Waktu & Administrasi',
+                        'Manajemen Kelas & Distraksi'
                     ],
                     datasets: [{
-                        data: [35, 25, 25, 15],
+                        data: [30, 25, 20, 15, 10],
                         backgroundColor: [
                             '#e11d48',
-                            '#f59e0b',
-                            '#2563eb',
-                            '#6366f1'
+                            '#f97316',
+                            '#eab308',
+                            '#3b82f6',
+                            '#64748b'
                         ],
                         borderWidth: 2,
                         borderColor: '#ffffff'
@@ -1236,18 +1427,11 @@
                     cutout: '62%',
                     plugins: {
                         legend: {
-                            position: 'right',
+                            position: 'bottom',
                             labels: {
-                                boxWidth: 12,
+                                boxWidth: 10,
                                 padding: 12,
-                                font: { size: 11 }
-                            }
-                        },
-                        tooltip: {
-                            callbacks: {
-                                label: function(context) {
-                                    return ` ${context.label}: ${context.raw}%`;
-                                }
+                                font: { family: 'Inter', size: 11 }
                             }
                         }
                     }
